@@ -41,7 +41,8 @@ export const ui = {
         <span class="${trzeba ? 'status-trzeba' : 'status-ok'}">
           ${trzeba ? '⚠️ Podlej' : '✅ OK'}
         </span>
-        <button class="btn-szczegoly" data-id="${roslina.id}">Szczegóły →</button>
+        <img class="miniaturka" src="${roslina.zdjęcie || ''}" alt="${escapeHtml(roslina.nazwa)}" title="Otwórz szczegóły" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="brak-zdjecia" style="display:none; align-items:center; justify-content:center; width:60px; height:60px; border-radius:12px; border:2px solid var(--border); background:var(--bg); font-size:1.5rem;">🌱</span>
       `;
       li.addEventListener('click', () => app.otwórzSzczegóły(roslina.id));
       lista.appendChild(li);
