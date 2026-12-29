@@ -29,6 +29,7 @@ export const app = (() => {
     szczegolyDataDodania: document.getElementById('szczegoly-data-dodania'),
     szczegolyDataPodlania: document.getElementById('szczegoly-data-podlania'),
     szczegolyNastępnePodlewanie: document.getElementById('szczegoly-nastepne-podlewanie'),
+    brakZdjeciaSzczegoly: document.getElementById('brak-zdjecia-szczegoly'),
     // Status usługi
     statusLampka: document.getElementById('status-lampka'),
     statusLista: document.getElementById('status-lista'),
@@ -224,7 +225,14 @@ export const app = (() => {
     ui.pokaz('ekran-szczegoly');
 
     el.szczegolyNazwa.textContent = roslina.nazwa;
-    el.szczegolyZdjecie.src = roslina.zdjęcie || '';
+    if (!roslina.zdjęcie) {
+      el.szczegolyZdjecie.style.display = 'none';
+      el.brakZdjeciaSzczegoly.style.display = 'flex';
+    } else {
+      el.szczegolyZdjecie.style.display = 'block';
+      el.brakZdjeciaSzczegoly.style.display = 'none';
+      el.szczegolyZdjecie.src = roslina.zdjęcie;
+    }
     el.szczegolyCzestotliwosc.textContent = `Podlewaj co ${roslina.czestotliwoscDni} dni.`;
 
     const trzeba = ui.czyTrzebaPodlać(roslina);
