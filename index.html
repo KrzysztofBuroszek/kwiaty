@@ -91,7 +91,10 @@
           </div>
         </div>
 
-        <div id="szczegoly-opis"></div>
+        <div class="opis-rozwiniety">
+          <button id="btn-toggle-opis" class="btn-outline">Pokaż opis</button>
+          <div id="szczegoly-opis" class="opis-zawartosc hidden"></div>
+        </div>
 
         <div id="szczegoly-pielęgnacja" class="pielęgnacja hidden">
           <h3>Pielęgnacja</h3>
@@ -111,6 +114,12 @@
         <div id="edytor-szczegolow" class="hidden">
           <input type="text" id="input-edytuj-nazwa" placeholder="Nazwa rośliny">
           <input type="number" id="input-edytuj-czestotliwosc" placeholder="Co ile dni podlewać" min="1">
+          <label class="upload-label">
+            <input type="file" id="input-edytuj-zdjecie" accept="image/*" hidden>
+            <div class="placeholder" id="podglad-edytuj-zdjecie">
+              <span>📷 Zmień zdjęcie</span>
+            </div>
+          </label>
           <button id="btn-zapisz-edytowanie" class="btn-success">Zapisz zmiany</button>
           <button id="btn-anuluj-edytowanie" class="btn-outline">Anuluj</button>
         </div>
@@ -118,11 +127,11 @@
     </section>
   </main>
 
-  <script src="js/config.local.js?v=2.2.0"></script>
-  <script type="module" src="js/app.js?v=2.2.0"></script>
+  <script src="js/config.local.js?v=2.3.0"></script>
+  <script type="module" src="js/app.js?v=2.3.0"></script>
 
   <footer class="stopka">
-    <p>Kwiaty v2.2.0 &mdash; Twoje rośliny i przypomnienia o podlewaniu</p>
+    <p>Kwiaty v2.3.0 &mdash; Twoje rośliny i przypomnienia o podlewaniu</p>
   </footer>
 </body>
 </html>

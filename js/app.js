@@ -45,10 +45,17 @@ export const app = (() => {
     inputEdytujCzestotliwosc: document.getElementById('input-edytuj-czestotliwosc'),
     btnZapiszEdycje: document.getElementById('btn-zapisz-edytowanie'),
     btnAnulujEdycje: document.getElementById('btn-anuluj-edytowanie'),
+    // Opis rozwijany
+    btnToggleOpis: document.getElementById('btn-toggle-opis'),
+    szczegolyOpisZawartosc: document.getElementById('szczegoly-opis'),
+    // Zmiana zdjęcia w edycji
+    inputEdytujZdjecie: document.getElementById('input-edytuj-zdjecie'),
+    podgladEdytujZdjecie: document.getElementById('podglad-edytuj-zdjecie'),
   };
 
   let obecnyIdSzczegoly = null;
   let trybEdycji = false;
+  let aktywneZdjecieEdycja = null;
 
   function inicjalizuj() {
     renderuj();
@@ -62,6 +69,8 @@ export const app = (() => {
     el.btnEdytuj.addEventListener('click', toggleEdycja);
     el.btnZapiszEdycje.addEventListener('click', zapiszEdycje);
     el.btnAnulujEdycje.addEventListener('click', anulujEdycje);
+    el.inputEdytujZdjecie.addEventListener('change', obsługaZdjęciaEdycji);
+    el.btnToggleOpis.addEventListener('click', toggleOpis);
     el.btnWstecz.addEventListener('click', () => {
       ui.ukryj('ekran-szczegoly');
       renderuj();
@@ -118,6 +127,29 @@ export const app = (() => {
     el.podglad.innerHTML = `<img src="${url}" alt="Podgląd">`;
     el.btnRozpoznaj.classList.remove('hidden');
     ui.ukryj('wynik');
+  }
+
+  function obsługaZdjęciaEdycji(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Wybierz plik obrazu.');
+      return;
+    }
+    aktywneZdjecieEdycja = file;
+    const url = URL.createObjectURL(file);
+    el.podgladEdytujZdjecie.innerHTML = `<img src="${url}" alt="Podgląd" style="max-width:100px; max-height:100px; border-radius:8px;">`;
+  }
+
+  function toggleOpis() {
+    const ukryte = el.szczegolyOpisZawartosc.classList.contains('hidden');
+    if (ukryte) {
+      el.szczegolyOpisZawartosc.classList.remove('hidden');
+      el.btnToggleOpis.textContent = 'Ukryj opis';
+    } else {
+      el.szczegolyOpisZawartosc.classList.add('hidden');
+      el.btnToggleOpis.textContent = 'Pokaż opis';
+    }
   }
 
   async function rozpoznaj() {
@@ -404,6 +436,11 @@ Tekst: ${tekst}`;
       // Włącz tryb edycji
       el.inputEdytujNazwa.value = roslina.nazwa;
       el.inputEdytujCzestotliwosc.value = roslina.czestotliwoscDni;
+      if (roslina.zdjęcie) {
+        el.podgladEdytujZdjecie.innerHTML = `<img src="${roslina.zdjęcie}" alt="Obecne zdjęcie" style="max-width:100px; max-height:100px; border-radius:8px;">`;
+      } else {
+        el.podgladEdytujZdjecie.innerHTML = '<span>📷 Zmień zdjęcie</span>';
+      }
       el.edytorSzczegolow.classList.remove('hidden');
       el.btnEdytuj.textContent = 'Anuluj';
       el.btnPodlej.disabled = true;
@@ -426,8 +463,13 @@ Tekst: ${tekst}`;
       return;
     }
 
-    storage.edytuj(obecnyIdSzczegoly, { nazwa, czestotliwoscDni: czestotliwosc });
-    el.edytorSzczegolow.classList.add('hidden');
+    const aktualizacja = { nazwa, czestotliwoscDni: czestotliwosc };
+    if (aktywneZdjecieEdycja) {
+      aktualizacja.zdjęcie = URL.createObjectURL(aktywneZdjecieEdycja);
+    }
+    storage.edytuj(obecnyIdSzczegoly, aktualizacja);
+    aktywneZdjecieEdycja = null;
+    el.podgladEdytujZdjecie.innerHTML = '<span>📷 Zmień zdjęcie</span>';
     el.btnEdytuj.textContent = 'Edytuj';
     el.btnPodlej.disabled = false;
     el.btnUsun.disabled = false;
