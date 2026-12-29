@@ -287,11 +287,14 @@ button:active { transform: scale(0.98); }
 }
 
 .karta-zdjecie {
-  width: 120px;
-  height: 120px;
+  width: 200px;
+  height: 200px;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 20px;
+  border: 3px solid var(--border);
+  background: var(--bg);
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 .karta-dane {
@@ -428,4 +431,29 @@ button:active { transform: scale(0.98); }
 
 .status-znak {
   font-size: 1.1rem;
+}
+
+/* Okno rozwijane opisu na karcie rośliny */
+.opis-rozwiniety {
+  margin-top: 1rem;
+}
+
+.opis-zawartosc {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.opis-zawartosc.hidden {
+  display: none;
+}
+
+/* Zmiana zdjęcia w edycji */
+#podglad-edytuj-zdjecie {
+  margin-top: 0.75rem;
+  text-align: center;
 }
