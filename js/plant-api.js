@@ -1,56 +1,99 @@
-/*
- * plant-api.js — rozpoznawanie roślin ze zdjęcia.
- *
- * Poniżej znajduje się SYMULACJA API (placeholder), dzięki czemu aplikacja
- * działa od razu bez klucza. Gdy zdecydujesz się na klucz (Plant.id / OpenRouter),
- * podmień funkcję `rozpoznajRoślina` na prawdziwe wywołanie HTTP.
- */
+/* =========================================
+   plant-api.js — rozpoznawanie roślin przez OpenRouter
+   ========================================= */
 
-export const PRZYKŁADOWE_ROŚLINY = [
-  { nazwa: 'Monstera deliciosa', czestotliwoscDni: 7 },
-  { nazwa: 'Fikus lyrata', czestotliwoscDni: 10 },
-  { nazwa: 'Storczyk phalaenopsis', czestotliwoscDni: 14 },
-  { nazwa: 'Sukulenta echeveria', czestotliwoscDni: 21 },
-  { nazwa: 'Paproć nephrolepis', czestotliwoscDni: 4 },
-  { nazwa: 'Zamiokulkas zamiolistny', czestotliwoscDni: 14 },
-  { nazwa: 'Sansevieria', czestotliwoscDni: 21 },
-  { nazwa: 'Pilea peperomioides', czestotliwoscDni: 7 },
-];
+export const API_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+export const MODEL = 'google/gemini-2.0-flash-exp:free';
 
-/**
- * Symuluje rozpoznawanie rośliny ze zdjęcia.
- * Zwraca obietnicę z { nazwa, czestotliwoscDni }.
- */
-export async function rozpoznajRoślina(file) {
-  // Symulacja sieci — usuń w wersji produkcyjnej.
-  await new Promise(r => setTimeout(r, 1200));
+/* Klucz API OpenRouter — wpisz w konsoli przeglądarki przed użyciem:
+   window.__KWIATY_API_KEY = 'sk-or-v1-...'
+   lub utwórz plik .env.local (nie commitujemy go, jest na .gitignore).
+*/
+export const API_KEY =
+  typeof window !== 'undefined' && window.__KWIATY_API_KEY
+    ? window.__KWIATY_API_KEY
+    : '';
 
-  const losowy = PRZYKŁADOWE_ROŚLINY[Math.floor(Math.random() * PRZYKŁADOWE_ROŚLINY.length)];
-  return {
-    nazwa: losowy.nazwa,
-    czestotliwoscDni: losowy.czestotliwoscDni,
-    zrodlo: 'symulacja'
-  };
+/* Konwertuje plik obrazu na base64 (bez prefixu data:...). */
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const base64 = String(dataUrl).split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+  });
 }
 
-/*
- * Szkielet pod prawdziwe API (odkomentuj i uzupełnij kluczem):
- *
- * export async function rozpoznajRoślina(file) {
- *   const formData = new FormData();
- *   formData.append('image', file);
- *
- *   const response = await fetch('https://api.plant.id/v3/identification', {
- *     method: 'POST',
- *     headers: { 'Api-Key': TWÓJ_KLUCZ_API },
- *     body: formData,
- *   });
- *
- *   const data = await response.json();
- *   return {
- *     nazwa: data.suggestions[0].plant_name,
- *     czestotliwoscDni: sugerowanaCzęstotliwość(data.suggestions[0].plant_name),
- *     zrodlo: 'plant.id'
- *   };
- * }
- */
+/* Rozpoznaj roślinę na zdjęciu przez OpenRouter (model wizyjny).
+   Zwraca: { nazwa: string, czestotliwoscDni: number, zrodlo: 'openrouter' }
+*/
+export async function rozpoznajRoślina(file) {
+  if (!file || !(file instanceof File)) {
+    throw new Error('Brak pliku obrazu do rozpoznania.');
+  }
+
+  const base64 = await fileToBase64(file);
+
+  const response = await fetch(API_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: 'Rozpoznaj roślinę na zdjęciu. Odpowiedz TYLKO w formacie JSON, bez żadnego innego tekstu: {"nazwa": "nazwa rośliny po polsku", "czestotliwoscDni": 7}. Podaj szacunkową liczbę dni między podlewaniem.',
+            },
+            {
+              type: 'image_url',
+              image_url: {
+                url: `data:image/jpeg;base64,${base64}`,
+              },
+            },
+          ],
+        },
+      ],
+      temperature: 0.3,
+    }),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`OpenRouter błąd ${response.status}: ${errorText}`);
+  }
+
+  const data = await response.json();
+  const content = data.choices?.[0]?.message?.content || '';
+
+  /* Wyciągnij JSON z odpowiedzi (modele czasem dodają tekst wokół). */
+  const jsonMatch = content.match(/\{[\s\S]*\}/);
+  if (jsonMatch) {
+    try {
+      const parsed = JSON.parse(jsonMatch[0]);
+      return {
+        nazwa: parsed.nazwa || 'Nieznana roślina',
+        czestotliwoscDni: parsed.czestotliwoscDni || 7,
+        zrodlo: 'openrouter',
+      };
+    } catch (e) {
+      /* fallthrough do fallbacku poniżej */
+    }
+  }
+
+  /* Fallback — jeśli model nie zwrócił poprawnego JSON. */
+  return {
+    nazwa: content.trim() || 'Nieznana roślina',
+    czestotliwoscDni: 7,
+    zrodlo: 'openrouter',
+  };
+}
