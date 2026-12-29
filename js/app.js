@@ -21,13 +21,22 @@ export const app = (() => {
     szczegolyZdjecie: document.getElementById('szczegoly-zdjecie'),
     szczegolyCzestotliwosc: document.getElementById('szczegoly-czestotliwosc'),
     szczegolyStatus: document.getElementById('szczegoly-status'),
+    szczegolyOpis: document.getElementById('szczegoly-opis'),
     // Ręczne dodawanie
     inputNazwa: document.getElementById('input-nazwa'),
     inputCzestotliwosc: document.getElementById('input-czestotliwosc'),
     btnDodajRecznie: document.getElementById('btn-dodaj-recznie'),
+    // Edycja szczegółów
+    btnEdytuj: document.getElementById('btn-edytuj'),
+    edytorSzczegolow: document.getElementById('edytor-szczegolow'),
+    inputEdytujNazwa: document.getElementById('input-edytuj-nazwa'),
+    inputEdytujCzestotliwosc: document.getElementById('input-edytuj-czestotliwosc'),
+    btnZapiszEdycje: document.getElementById('btn-zapisz-edytowanie'),
+    btnAnulujEdycje: document.getElementById('btn-anuluj-edytowanie'),
   };
 
   let obecnyIdSzczegoly = null;
+  let trybEdycji = false;
 
   function inicjalizuj() {
     renderuj();
@@ -38,6 +47,9 @@ export const app = (() => {
     el.btnDodajRecznie.addEventListener('click', dodajRęcznie);
     el.btnAnuluj.addEventListener('click', anulujDodawanie);
     el.btnPodlej.addEventListener('click', podlej);
+    el.btnEdytuj.addEventListener('click', toggleEdycja);
+    el.btnZapiszEdycje.addEventListener('click', zapiszEdycje);
+    el.btnAnulujEdycje.addEventListener('click', anulujEdycje);
     el.btnWstecz.addEventListener('click', () => {
       ui.ukryj('ekran-szczegoly');
       renderuj();
@@ -165,12 +177,108 @@ export const app = (() => {
       ? '⚠️ Czas podlać roślinę.'
       : '✅ Roślina nie wymaga podlewania.';
     el.szczegolyStatus.className = trzeba ? 'status-trzeba' : 'status-ok';
+
+    pobierzOpisZOgrodio(roslina.nazwa);
+  }
+
+  async function pobierzOpisZOgrodio(nazwa) {
+    el.szczegolyOpis.innerHTML = '<em>Ładowanie opisu...</em>';
+    try {
+      const searchResp = await fetch(
+        `https://api.ogrodio.pl/v1/plants/search?q=${encodeURIComponent(nazwa)}&locale=pl-PL`
+      );
+      if (!searchResp.ok) {
+        el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu z bazy roślin.</em>';
+        return;
+      }
+      const searchData = await searchResp.json();
+      const roslina = searchData.data?.[0] || searchData[0] || null;
+      if (!roslina || !roslina.slug) {
+        el.szczegolyOpis.innerHTML = '<em>Nie znaleziono opisu tej rośliny w bazie.</em>';
+        return;
+      }
+
+      const detailResp = await fetch(
+        `https://api.ogrodio.pl/v1/plants/${roslina.slug}?locale=pl-PL`
+      );
+      if (!detailResp.ok) {
+        el.szczegolyOpis.innerHTML = '<em>Nie można pobrać pełnej karty rośliny.</em>';
+        return;
+      }
+      const detail = await detailResp.json();
+      const karta = detail.data || detail || {};
+
+      let opis = karta.opis || karta.description || karta.summary || '';
+      if (!opis && karta.facts) {
+        const opisFakt = karta.facts.find(f => f.property && f.property.includes('description'));
+        opis = opisFakt ? opisFakt.value : '';
+      }
+
+      if (opis) {
+        el.szczegolyOpis.innerHTML = `<h3>Opis</h3><p>${opis}</p>`;
+      } else {
+        el.szczegolyOpis.innerHTML = '<em>Brak opisu w bazie.</em>';
+      }
+    } catch (err) {
+      console.error('Błąd pobierania opisu:', err);
+      el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu (brak połączenia z internetem).</em>';
+    }
   }
 
   function podlej() {
     if (!obecnyIdSzczegoly) return;
     storage.podlej(obecnyIdSzczegoly);
     otwórzSzczegóły(obecnyIdSzczegoly);
+  }
+
+  function toggleEdycja() {
+    if (!obecnyIdSzczegoly) return;
+    const roslina = storage.load().find(r => r.id === obecnyIdSzczegoly);
+    if (!roslina) return;
+
+    trybEdycji = !trybEdycji;
+
+    if (trybEdycji) {
+      // Włącz tryb edycji
+      el.inputEdytujNazwa.value = roslina.nazwa;
+      el.inputEdytujCzestotliwosc.value = roslina.czestotliwoscDni;
+      el.edytorSzczegolow.classList.remove('hidden');
+      el.btnEdytuj.textContent = 'Anuluj';
+      el.btnPodlej.disabled = true;
+      el.btnUsun.disabled = true;
+    } else {
+      // Wyłącz tryb edycji bez zapisywania
+      el.edytorSzczegolow.classList.add('hidden');
+      el.btnEdytuj.textContent = 'Edytuj';
+      el.btnPodlej.disabled = false;
+      el.btnUsun.disabled = false;
+    }
+  }
+
+  function zapiszEdycje() {
+    if (!obecnyIdSzczegoly) return;
+    const nazwa = el.inputEdytujNazwa.value.trim();
+    const czestotliwosc = parseInt(el.inputEdytujCzestotliwosc.value, 10);
+    if (!nazwa || !czestotliwosc || czestotliwosc < 1) {
+      alert('Wpisz poprawną nazwę i częstotliwość podlewania.');
+      return;
+    }
+
+    storage.edytuj(obecnyIdSzczegoly, { nazwa, czestotliwoscDni: czestotliwosc });
+    el.edytorSzczegolow.classList.add('hidden');
+    el.btnEdytuj.textContent = 'Edytuj';
+    el.btnPodlej.disabled = false;
+    el.btnUsun.disabled = false;
+    trybEdycji = false;
+    otwórzSzczegóły(obecnyIdSzczegoly);
+  }
+
+  function anulujEdycje() {
+    el.edytorSzczegolow.classList.add('hidden');
+    el.btnEdytuj.textContent = 'Edytuj';
+    el.btnPodlej.disabled = false;
+    el.btnUsun.disabled = false;
+    trybEdycji = false;
   }
 
   function usunRoślinę() {

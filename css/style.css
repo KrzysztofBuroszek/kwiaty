@@ -215,3 +215,29 @@ button:active { transform: scale(0.98); }
   font-family: inherit;
   box-sizing: border-box;
 }
+
+/* Opis rośliny z Ogrodio */
+#szczegoly-opis {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#szczegoly-opis h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: var(--foreground);
+}
+
+#szczegoly-opis p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+#szczegoly-opis em {
+  color: var(--muted);
+  font-style: italic;
+}
