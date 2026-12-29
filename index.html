@@ -68,6 +68,7 @@
     <section id="ekran-szczegoly" class="card hidden">
       <div class="karta-rosliny">
         <div class="karta-naglowek">
+          <button id="btn-wstecz" class="btn-wstecz">← Wstecz</button>
           <img id="szczegoly-zdjecie" src="" alt="" class="karta-zdjecie">
           <span id="brak-zdjecia-szczegoly" class="brak-zdjecia-szczegoly" style="display:none;">🌱</span>
           <input type="file" id="input-zdjecie-szczegoly" accept="image/*" capture="environment" style="display:none;">
@@ -107,9 +108,12 @@
 
         <div class="karta-przyciski">
           <button id="btn-podlaj" class="btn-success">Podlane 💧</button>
-          <button id="btn-edytuj" class="btn-outline">Edytuj</button>
-          <button id="btn-wstecz" class="btn-outline">Wstecz</button>
-          <button id="btn-usun" class="btn-outline btn-danger">Usuń roślinę</button>
+          <button id="btn-wiecej" class="btn-outline">⋮ Więcej</button>
+          <div class="akcje-dodatkowe hidden" id="akcje-dodatkowe">
+            <button id="btn-edytuj" class="btn-outline">Edytuj</button>
+            <button id="btn-dodaj-zdjecie-karta" class="btn-outline">📷 Zdjęcie</button>
+            <button id="btn-usun" class="btn-outline btn-danger">Usuń</button>
+          </div>
         </div>
 
         <!-- Pola edycji (ukryte domyślnie) -->

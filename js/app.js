@@ -31,6 +31,9 @@ export const app = (() => {
     szczegolyNastępnePodlewanie: document.getElementById('szczegoly-nastepne-podlewanie'),
     brakZdjeciaSzczegoly: document.getElementById('brak-zdjecia-szczegoly'),
     inputZdjecieSzczegoly: document.getElementById('input-zdjecie-szczegoly'),
+    btnWiecej: document.getElementById('btn-wiecej'),
+    akcjeDodatkowe: document.getElementById('akcje-dodatkowe'),
+    btnDodajZdjecieKarta: document.getElementById('btn-dodaj-zdjecie-karta'),
     // Status usługi
     statusLampka: document.getElementById('status-lampka'),
     statusLista: document.getElementById('status-lista'),
@@ -74,6 +77,8 @@ export const app = (() => {
     el.inputEdytujZdjecie.addEventListener('change', obsługaZdjęciaEdycji);
     el.inputZdjecieSzczegoly.addEventListener('change', obsługaZdjęciaSzczegoly);
     el.brakZdjeciaSzczegoly.addEventListener('click', () => el.inputZdjecieSzczegoly.click());
+    el.btnWiecej.addEventListener('click', () => el.akcjeDodatkowe.classList.toggle('hidden'));
+    el.btnDodajZdjecieKarta.addEventListener('click', () => el.inputZdjecieSzczegoly.click());
     el.btnToggleOpis.addEventListener('click', toggleOpis);
     el.btnWstecz.addEventListener('click', () => {
       ui.ukryj('ekran-szczegoly');
