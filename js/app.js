@@ -21,6 +21,10 @@ export const app = (() => {
     szczegolyZdjecie: document.getElementById('szczegoly-zdjecie'),
     szczegolyCzestotliwosc: document.getElementById('szczegoly-czestotliwosc'),
     szczegolyStatus: document.getElementById('szczegoly-status'),
+    // Ręczne dodawanie
+    inputNazwa: document.getElementById('input-nazwa'),
+    inputCzestotliwosc: document.getElementById('input-czestotliwosc'),
+    btnDodajRecznie: document.getElementById('btn-dodaj-recznie'),
   };
 
   let obecnyIdSzczegoly = null;
@@ -31,6 +35,7 @@ export const app = (() => {
     el.inputZdjecie.addEventListener('change', obsługaZdjęcia);
     el.btnRozpoznaj.addEventListener('click', rozpoznaj);
     el.btnZapisz.addEventListener('click', zapisz);
+    el.btnDodajRecznie.addEventListener('click', dodajRęcznie);
     el.btnAnuluj.addEventListener('click', anulujDodawanie);
     el.btnPodlej.addEventListener('click', podlej);
     el.btnWstecz.addEventListener('click', () => {
@@ -56,6 +61,8 @@ export const app = (() => {
     el.podglad.innerHTML = '<span>📷 Wybierz zdjęcie kwiatka</span>';
     el.btnRozpoznaj.classList.add('hidden');
     ui.ukryj('wynik');
+    el.inputNazwa.value = '';
+    el.inputCzestotliwosc.value = '7';
     aktywneZdjecie = null;
   }
 
@@ -113,6 +120,27 @@ export const app = (() => {
       dataDodania: new Date().toISOString(),
       ostatniePodlanie: null,
       zdjęcie: aktywneZdjecie ? URL.createObjectURL(aktywneZdjecie) : '',
+    };
+
+    storage.dodaj(roslina);
+    anulujDodawanie();
+  }
+
+  function dodajRęcznie() {
+    const nazwa = el.inputNazwa.value.trim();
+    const czestotliwosc = parseInt(el.inputCzestotliwosc.value, 10) || 7;
+    if (!nazwa) {
+      alert('Wpisz nazwę rośliny.');
+      return;
+    }
+
+    const roslina = {
+      id: crypto.randomUUID(),
+      nazwa,
+      czestotliwoscDni: czestotliwosc,
+      dataDodania: new Date().toISOString(),
+      ostatniePodlanie: null,
+      zdjęcie: '',
     };
 
     storage.dodaj(roslina);

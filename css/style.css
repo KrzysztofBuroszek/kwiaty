@@ -188,3 +188,30 @@ button:active { transform: scale(0.98); }
   font-size: 0.8rem;
   border-top: 1px solid var(--border);
 }
+
+/* Ręczne dodawanie rośliny */
+.dodawanie-reczne {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.dodawanie-reczne h3 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.dodawanie-reczne input {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}

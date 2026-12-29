@@ -27,6 +27,8 @@
     <!-- Ekran dodawania rośliny -->
     <section id="ekran-dodawania" class="card hidden">
       <h2>Dodaj roślinę</h2>
+
+      <!-- Zdjęcie + rozpoznawanie przez API -->
       <label class="upload-label">
         <input type="file" id="input-zdjecie" accept="image/*" hidden>
         <div class="placeholder" id="podglad-zdjecia">
@@ -39,6 +41,15 @@
         <p id="czestotliwosc"></p>
         <button id="btn-zapisz" class="btn-success">Zapisz roślinę</button>
       </div>
+
+      <!-- Ręczne dodawanie -->
+      <div class="dodawanie-reczne">
+        <h3>lub dodaj ręcznie</h3>
+        <input type="text" id="input-nazwa" placeholder="Nazwa rośliny (np. Monstera)">
+        <input type="number" id="input-czestotliwosc" placeholder="Co ile dni podlewać" min="1" value="7">
+        <button id="btn-dodaj-recznie" class="btn-primary">Dodaj roślinę ręcznie</button>
+      </div>
+
       <button id="btn-anuluj" class="btn-outline">Anuluj</button>
     </section>
 
