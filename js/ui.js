@@ -41,6 +41,7 @@ export const ui = {
         <span class="${trzeba ? 'status-trzeba' : 'status-ok'}">
           ${trzeba ? '⚠️ Podlej' : '✅ OK'}
         </span>
+        <button class="btn-szczegoly" data-id="${roslina.id}">Szczegóły →</button>
       `;
       li.addEventListener('click', () => app.otwórzSzczegóły(roslina.id));
       lista.appendChild(li);
