@@ -377,6 +377,12 @@ button:active { transform: scale(0.98); }
   justify-content: center;
   font-size: 3rem;
   color: var(--muted);
+  cursor: pointer;
+}
+.brak-zdjecia-szczegoly:hover {
+  background: #f0fdf4;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .status-naglowek {
   position: absolute;

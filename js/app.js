@@ -30,6 +30,7 @@ export const app = (() => {
     szczegolyDataPodlania: document.getElementById('szczegoly-data-podlania'),
     szczegolyNastępnePodlewanie: document.getElementById('szczegoly-nastepne-podlewanie'),
     brakZdjeciaSzczegoly: document.getElementById('brak-zdjecia-szczegoly'),
+    inputZdjecieSzczegoly: document.getElementById('input-zdjecie-szczegoly'),
     // Status usługi
     statusLampka: document.getElementById('status-lampka'),
     statusLista: document.getElementById('status-lista'),
@@ -71,6 +72,8 @@ export const app = (() => {
     el.btnZapiszEdycje.addEventListener('click', zapiszEdycje);
     el.btnAnulujEdycje.addEventListener('click', anulujEdycje);
     el.inputEdytujZdjecie.addEventListener('change', obsługaZdjęciaEdycji);
+    el.inputZdjecieSzczegoly.addEventListener('change', obsługaZdjęciaSzczegoly);
+    el.brakZdjeciaSzczegoly.addEventListener('click', () => el.inputZdjecieSzczegoly.click());
     el.btnToggleOpis.addEventListener('click', toggleOpis);
     el.btnWstecz.addEventListener('click', () => {
       ui.ukryj('ekran-szczegoly');
@@ -140,6 +143,23 @@ export const app = (() => {
     aktywneZdjecieEdycja = file;
     const url = URL.createObjectURL(file);
     el.podgladEdytujZdjecie.innerHTML = `<img src="${url}" alt="Podgląd" style="max-width:100px; max-height:100px; border-radius:8px;">`;
+  }
+
+  function obsługaZdjęciaSzczegoly(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Wybierz plik obrazu.');
+      return;
+    }
+    if (!obecnyIdSzczegoly) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      storage.edytuj(obecnyIdSzczegoly, { zdjęcie: reader.result });
+      e.target.value = '';
+      otwórzSzczegóły(obecnyIdSzczegoly);
+    };
+    reader.readAsDataURL(file);
   }
 
   function toggleOpis() {
