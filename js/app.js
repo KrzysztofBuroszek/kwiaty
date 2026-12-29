@@ -259,7 +259,33 @@ export const app = (() => {
         el.szczegolyOpis.innerHTML = '<em>Brak opisu w bazie.</em>';
       }
     } catch (err) {
-      el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu z bazy roślin.</em>';
+      // Ogrodio niedostępne — spróbuj Wikipedia jako opis
+      try {
+        const wikiResp = await fetch(
+          `https://pl.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&origin=*&titles=${encodeURIComponent(nazwa)}`
+        );
+        if (wikiResp.ok) {
+          const wikiData = await wikiResp.json();
+          const pages = wikiData.query?.pages || {};
+          let wikiOpis = '';
+          for (const key of Object.keys(pages)) {
+            if (pages[key].extract) {
+              wikiOpis = pages[key].extract;
+              break;
+            }
+          }
+          if (wikiOpis) {
+            el.szczegolyOpis.innerHTML = `<h3>Opis</h3><p>${wikiOpis}</p>`;
+            opisTekst = wikiOpis;
+          } else {
+            el.szczegolyOpis.innerHTML = '<em>Brak opisu w bazie.</em>';
+          }
+        } else {
+          el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu z bazy roślin.</em>';
+        }
+      } catch (e) {
+        el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu z bazy roślin.</em>';
+      }
     }
 
     // Fallback: Wikipedia + OpenRouter dla szczegółów pielęgnacyjnych
