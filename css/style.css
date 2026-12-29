@@ -57,6 +57,8 @@ ul.lista-roślin { list-style: none; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
@@ -345,18 +347,21 @@ button:active { transform: scale(0.98); }
 
 .btn-szczegoly {
   margin-left: auto;
-  padding: 6px 12px;
+  padding: 8px 14px;
   font-size: 0.85rem;
+  font-weight: 600;
   background: var(--accent);
   color: #fff;
-  border: none;
-  border-radius: 6px;
+  border: 2px solid var(--accent-hover);
+  border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
+  z-index: 10;
 }
 
 .btn-szczegoly:hover {
-  opacity: 0.9;
+  background: var(--accent-hover);
+  opacity: 1;
 }
 
 /* Status usług - lampka */
