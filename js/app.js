@@ -1,6 +1,7 @@
 import { storage } from './storage.js';
 import { rozpoznajRoślina } from './plant-api.js';
 import { ui } from './ui.js';
+import { roślinyDoniczkowe, wyszukajRośliny } from './plants-db.js';
 
 export const app = (() => {
   let aktywneZdjecie = null; // File lub Data URL podglądu
@@ -56,16 +57,16 @@ export const app = (() => {
     // Zmiana zdjęcia w edycji
     inputEdytujZdjecie: document.getElementById('input-edytuj-zdjecie'),
     podgladEdytujZdjecie: document.getElementById('podglad-edytuj-zdjecie'),
-    // Wyszukiwanie z Ogrodio
-    inputSzukajOgrodio: document.getElementById('input-szukaj-ogrodio'),
-    wynikiOgrodio: document.getElementById('wyniki-ogrodio'),
-    btnDodajZOgrodio: document.getElementById('btn-dodaj-z-ogrodio'),
+    // Wyszukiwanie z własnej bazy roślin doniczkowych
+    inputSzukajDomowe: document.getElementById('input-szukaj-domowe'),
+    wynikiDomowe: document.getElementById('wyniki-domowe'),
+    btnDodajZBazy: document.getElementById('btn-dodaj-z-bazy'),
   };
 
   let obecnyIdSzczegoly = null;
   let trybEdycji = false;
   let aktywneZdjecieEdycja = null;
-  let wybraneOgrodio = null;
+  let wybraneDomowe = null;
 
   function inicjalizuj() {
     renderuj();
@@ -102,21 +103,21 @@ export const app = (() => {
     document.getElementById('btn-dodaj-pusta').addEventListener('click', otwórzDodawanie);
     document.getElementById('btn-dodaj-lista').addEventListener('click', otwórzDodawanie);
 
-    // Wyszukiwanie z Ogrodio
-    let timeoutOgrodio = null;
-    el.inputSzukajOgrodio.addEventListener('input', () => {
-      clearTimeout(timeoutOgrodio);
-      const q = el.inputSzukajOgrodio.value.trim();
+    // Wyszukiwanie z własnej bazy roślin doniczkowych
+    let timeoutDomowe = null;
+    el.inputSzukajDomowe.addEventListener('input', () => {
+      clearTimeout(timeoutDomowe);
+      const q = el.inputSzukajDomowe.value.trim();
       if (!q) {
-        el.wynikiOgrodio.innerHTML = '';
-        el.wynikiOgrodio.classList.add('hidden');
-        el.btnDodajZOgrodio.classList.add('hidden');
-        wybraneOgrodio = null;
+        el.wynikiDomowe.innerHTML = '';
+        el.wynikiDomowe.classList.add('hidden');
+        el.btnDodajZBazy.classList.add('hidden');
+        wybraneDomowe = null;
         return;
       }
-      timeoutOgrodio = setTimeout(() => wyszukajOgrodio(q), 400);
+      timeoutDomowe = setTimeout(() => wyszukajDomowe(q), 400);
     });
-    el.btnDodajZOgrodio.addEventListener('click', dodajZOgrodio);
+    el.btnDodajZBazy.addEventListener('click', dodajZBazy);
 
     // Sprawdź status usługi przy starcie
     sprawdźStatusUsług();
@@ -261,91 +262,66 @@ export const app = (() => {
     anulujDodawanie();
   }
 
-  // Wyszukiwanie roślin w bazie Ogrodio
-  async function wyszukajOgrodio(q) {
-    el.wynikiOgrodio.innerHTML = '<em>Szukanie...</em>';
-    el.wynikiOgrodio.classList.remove('hidden');
-    el.btnDodajZOgrodio.classList.add('hidden');
-    wybraneOgrodio = null;
+  // Wyszukiwanie roślin w własnej bazie doniczkowych
+  async function wyszukajDomowe(q) {
+    el.wynikiDomowe.innerHTML = '<em>Szukanie...</em>';
+    el.wynikiDomowe.classList.remove('hidden');
+    el.btnDodajZBazy.classList.add('hidden');
+    wybraneDomowe = null;
 
-    try {
-      const resp = await fetch(
-        `https://api.ogrodio.pl/v1/plants/search?q=${encodeURIComponent(q)}&locale=pl-PL`
-      );
-      if (!resp.ok) throw new Error('Ogrodio search failed');
-      const data = await resp.json();
-      const lista = data.data || data || [];
-      renderujWynikiOgrodio(lista.slice(0, 10));
-    } catch (err) {
-      el.wynikiOgrodio.innerHTML = '<em>Brak połączenia z bazą Ogrodio.</em>';
-      console.error(err);
-    }
+    const lista = wyszukajRośliny(q).slice(0, 10);
+    renderujWynikiDomowe(lista);
   }
 
-  function renderujWynikiOgrodio(rosliny) {
-    el.wynikiOgrodio.innerHTML = '';
+  function renderujWynikiDomowe(rosliny) {
+    el.wynikiDomowe.innerHTML = '';
     if (!rosliny || rosliny.length === 0) {
-      el.wynikiOgrodio.innerHTML = '<em>Brak wyników.</em>';
+      el.wynikiDomowe.innerHTML = '<em>Brak wyników.</em>';
       return;
     }
-    for (const r of roslina) {
+    for (const r of rosliny) {
       const div = document.createElement('div');
-      div.className = 'wynik-ogrodio';
-      div.textContent = r.nazwa || r.name || r.slug || '—';
-      div.dataset.slug = r.slug;
-      div.dataset.nazwa = r.nazwa || r.name || '';
-      div.addEventListener('click', () => wybierzWynikOgrodio(r.slug, r.nazwa || r.name || ''));
-      el.wynikiOgrodio.appendChild(div);
+      div.className = 'wynik-domowe';
+      div.textContent = r.nazwa;
+      div.dataset.id = r.id;
+      div.dataset.nazwa = r.nazwa;
+      div.addEventListener('click', () => wybierzWynikDomowe(r.id, r.nazwa));
+      el.wynikiDomowe.appendChild(div);
     }
   }
 
-  function wybierzWynikOgrodio(slug, nazwa) {
-    wybraneOgrodio = { slug, nazwa };
+  function wybierzWynikDomowe(id, nazwa) {
+    wybraneDomowe = { id, nazwa };
     // zaznacz wizualnie
-    for (const child of el.wynikiOgrodio.children) {
-      child.classList.toggle('wybrany', child.dataset.slug === slug);
+    for (const child of el.wynikiDomowe.children) {
+      child.classList.toggle('wybrany', child.dataset.id === id);
     }
-    el.btnDodajZOgrodio.classList.remove('hidden');
+    el.btnDodajZBazy.classList.remove('hidden');
   }
 
-  async function dodajZOgrodio() {
-    if (!wybraneOgrodio) return;
-    const { slug, nazwa } = wybraneOgrodio;
+  function dodajZBazy() {
+    if (!wybraneDomowe) return;
+    const { id, nazwa } = wybraneDomowe;
+    const baza = roślinyDoniczkowe.find(r => r.id === id);
+    if (!baza) return;
 
-    try {
-      const resp = await fetch(
-        `https://api.ogrodio.pl/v1/plants/${slug}?locale=pl-PL`
-      );
-      if (!resp.ok) throw new Error('Ogrodio detail failed');
-      const data = await resp.json();
-      const karta = data.data || data || {};
+    const roslina = {
+      id: crypto.randomUUID(),
+      nazwa: baza.nazwa,
+      nazwaŁacińska: baza.nazwaŁacińska,
+      czestotliwoscDni: baza.czestotliwoscDni,
+      dataDodania: new Date().toISOString(),
+      ostatniePodlanie: null,
+      zdjęcie: '',
+      opis: baza.opis,
+      naslonecznienie: baza.naslonecznienie,
+      wilgotnosc: baza.wilgotnosc,
+      podlewanie: baza.podlewanie,
+      zBazyDomowej: true,
+    };
 
-      // Częstotliwość podlewania z faktów Ogrodio (domyślnie 7 dni)
-      let czestotliwoscDni = 7;
-      const facts = karta.facts || [];
-      const wodny = facts.find(f => f.property && (f.property.includes('water') || f.property.includes('podlew')));
-      if (wodny && wodny.value) {
-        const m = String(wodny.value).match(/(\d+)/);
-        if (m) czestotliwoscDni = parseInt(m[1], 10);
-      }
-
-      const roslina = {
-        id: crypto.randomUUID(),
-        nazwa,
-        czestotliwoscDni,
-        dataDodania: new Date().toISOString(),
-        ostatniePodlanie: null,
-        zdjęcie: '',
-        zOgrodio: true,
-        opisOgrodio: karta.opis || karta.description || '',
-      };
-
-      storage.dodaj(roslina);
-      anulujDodawanie();
-    } catch (err) {
-      alert('Nie udało się dodać rośliny z Ogrodio.');
-      console.error(err);
-    }
+    storage.dodaj(roslina);
+    anulujDodawanie();
   }
 
   function otwórzSzczegóły(id) {

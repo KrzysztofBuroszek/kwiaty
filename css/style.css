@@ -349,6 +349,50 @@ button:active { transform: scale(0.98); }
   margin-top: 0.5rem;
 }
 
+#input-szukaj-domowe {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  box-sizing: border-box;
+}
+
+#wyniki-domowe {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.wynik-domowe {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.wynik-domowe:last-child {
+  border-bottom: none;
+}
+.wynik-domowe:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.wynik-domowe.wybrany {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+#btn-dodaj-z-bazy {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
 .akcje-dodatkowe {
   display: flex;
   gap: 6px;

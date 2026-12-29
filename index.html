@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Kwiaty — pielęgnacja roślin</title>
-  <link rel="stylesheet" href="css/style.css?v=0.1">
+  <link rel="stylesheet" href="css/style.css?v=0.2">
 </head>
 <body>
   <header>
@@ -53,12 +53,12 @@
         <button id="btn-zapisz" class="btn-success">Zapisz roślinę</button>
         </div>
 
-        <!-- Wybór z bazy Ogrodio -->
+        <!-- Wybór z własnej bazy roślin doniczkowych -->
         <div class="dodawanie-reczne">
-        <h3>lub wybierz z bazy Ogrodio</h3>
-        <input type="text" id="input-szukaj-ogrodio" placeholder="Szukaj rośliny w bazie Ogrodio...">
-        <div id="wyniki-ogrodio" class="wyniki-ogrodio hidden"></div>
-        <button id="btn-dodaj-z-ogrodio" class="btn-primary hidden">Dodaj z Ogrodio</button>
+        <h3>lub wybierz z bazy roślin doniczkowych</h3>
+        <input type="text" id="input-szukaj-domowe" placeholder="Szukaj rośliny doniczkowej...">
+        <div id="wyniki-domowe" class="wyniki-domowe hidden"></div>
+        <button id="btn-dodaj-z-bazy" class="btn-primary hidden">Dodaj z bazy</button>
         </div>
 
         <!-- Ręczne dodawanie -->
@@ -141,11 +141,12 @@
     </section>
   </main>
 
-  <script src="js/config.local.js?v=0.1"></script>
-  <script type="module" src="js/app.js?v=0.1"></script>
+  <script src="js/config.local.js?v=0.2"></script>
+  <script type="module" src="js/plants-db.js?v=0.2"></script>
+  <script type="module" src="js/app.js?v=0.2"></script>
 
   <footer class="stopka">
-    <p>Kwiaty v0.1 — Twoje rośliny i przypomnienia o podlewaniu</p>
+    <p>Kwiaty v0.2 — Twoje rośliny i przypomnienia o podlewaniu</p>
   </footer>
 </body>
 </html>

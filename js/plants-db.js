@@ -1,0 +1,167 @@
+// Baza własnych roślin doniczkowych domowych — bez zewnętrznego API, działa offline
+export const roślinyDoniczkowe = [
+  {
+    id: 'db-monstera',
+    nazwa: 'Monstera dziurawa',
+    nazwaŁacińska: 'Monstera deliciosa',
+    czestotliwoscDni: 7,
+    opis: 'Popularna roślina doniczkowa z dziurawymi liśćmi. Lubi rozproszone światło i regularne podlewanie.',
+    naslonecznienie: 'rozproszone',
+    wilgotnosc: 'umiarkowana',
+    podlewanie: 'co 7 dni, gdy wierzchnia warstwa ziemi jest sucha',
+  },
+  {
+    id: 'db-zamiokulkas',
+    nazwa: 'Zamiokulkas zamiolistny',
+    nazwaŁacińska: 'Zamioculcas zamiifolia',
+    czestotliwoscDni: 14,
+    opis: 'Niezwykle odporna roślina, znosi vergessenie podlewania i cień.',
+    naslonecznienie: 'cieniste / półcieniste',
+    wilgotnosc: 'niska',
+    podlewanie: 'co 14 dni, dopiero gdy ziemia całkowicie wyschła',
+  },
+  {
+    id: 'db-skrzydlokwiat',
+    nazwa: 'Skrzydłokwiat',
+    nazwaŁacińska: 'Spathiphyllum wallisii',
+    czestotliwoscDni: 5,
+    opis: 'Kwitnie białymi podsadzkami, lubi wilgoć i cień.',
+    naslonecznienie: 'cieniste',
+    wilgotnosc: 'wysoka',
+    podlewanie: 'co 5 dni, ziemia stale lekko wilgotna',
+  },
+  {
+    id: 'db-fikus-beniamin',
+    nazwa: 'Fikus beniamin',
+    nazwaŁacińska: 'Ficus benjamina',
+    czestotliwoscDni: 7,
+    opis: 'Drzewko doniczkowe z gęstym listowiem, nie lubi przestawiania.',
+    naslonecznienie: 'rozproszone',
+    wilgotnosc: 'umiarkowana',
+    podlewanie: 'co 7 dni, gdy wierzch ziemi suchy',
+  },
+  {
+    id: 'db-sansewieria',
+    nazwa: 'Sansewieria',
+    nazwaŁacińska: 'Sansevieria trifasciata',
+    czestotliwoscDni: 21,
+    opis: 'Prawie niezniszczalna, znosi cień i rzadkie podlewanie.',
+    naslonecznienie: 'cieniste / słoneczne',
+    wilgotnosc: 'niska',
+    podlewanie: 'co 3 tygodnie, ziemia sucha przed podlewaniem',
+  },
+  {
+    id: 'db-pothos',
+    nazwa: 'Pothos zielony',
+    nazwaŁacińska: 'Epipremnum aureum',
+    czestotliwoscDni: 7,
+    opis: 'Pnącze z sercowatymi liśćmi, rośnie szybko i łatwo się ukorzenia w wodzie.',
+    naslonecznienie: 'rozproszone / półcieniste',
+    wilgotnosc: 'umiarkowana',
+    podlewanie: 'co 7 dni, gdy wierzch ziemi suchy',
+  },
+  {
+    id: 'db-aloe',
+    nazwa: 'Aloe vera',
+    nazwaŁacińska: 'Aloe barbadensis',
+    czestotliwoscDni: 21,
+    opis: 'Sukulent z mięsistymi liśćmi, znosi suszę i nasłonecznienie.',
+    naslonecznienie: 'słoneczne',
+    wilgotnosc: 'niska',
+    podlewanie: 'co 3 tygodnie, dopiero gdy ziemia sucha',
+  },
+  {
+    id: 'db-kaktus',
+    nazwa: 'Kaktus doniczkowy',
+    nazwaŁacińska: 'Cactaceae',
+    czestotliwoscDni: 30,
+    opis: 'Sukulent pustynny, minimalne wymagania wodne.',
+    naslonecznienie: 'słoneczne',
+    wilgotnosc: 'bardzo niska',
+    podlewanie: 'raz na miesiąc rzadziej, ziemia sucha',
+  },
+  {
+    id: 'db-paprotka',
+    nazwa: 'Paprotka zwyczajna',
+    nazwaŁacińska: 'Nephrolepis exaltata',
+    czestotliwoscDni: 3,
+    opis: 'Lubi wilgoć, cień i regularne zraszanie liści.',
+    naslonecznienie: 'cieniste',
+    wilgotnosc: 'bardzo wysoka',
+    podlewanie: 'co 3 dni, ziemia stale wilgotna',
+  },
+  {
+    id: 'db-storczyk',
+    nazwa: 'Storczyk motylkowy',
+    nazwaŁacińska: 'Phalaenopsis',
+    czestotliwoscDni: 10,
+    opis: 'Kwitnąca roślina doniczkowa, lubi jasne światło i wilgoć.',
+    naslonecznienie: 'rozproszone',
+    wilgotnosc: 'wysoka',
+    podlewanie: 'co 10 dni, zanurzenie doniczki w wodzie',
+  },
+  {
+    id: 'db-kalatea',
+    nazwa: 'Kalatea ozdobna',
+    nazwaŁacińska: 'Calathea orbifolia',
+    czestotliwoscDni: 5,
+    opis: 'Ozdobne liście z wzorami, lubi cień i wysoką wilgotność.',
+    naslonecznienie: 'cieniste / półcieniste',
+    wilgotnosc: 'wysoka',
+    podlewanie: 'co 5 dni, ziemia stale lekko wilgotna',
+  },
+  {
+    id: 'db-dracena',
+    nazwa: 'Dracena obrzeżona',
+    nazwaŁacińska: 'Dracaena marginata',
+    czestotliwoscDni: 10,
+    opis: 'Drzewko z wąskimi, czerwono obrzeżonymi liśćmi.',
+    naslonecznienie: 'rozproszone / półcieniste',
+    wilgotnosc: 'umiarkowana',
+    podlewanie: 'co 10 dni, gdy wierzch ziemi suchy',
+  },
+  {
+    id: 'db-fikus-lyrata',
+    nazwa: 'Fikus liściasty',
+    nazwaŁacińska: 'Ficus lyrata',
+    czestotliwoscDni: 7,
+    opis: 'Duże, liściaste drzewko doniczkowe, lubi jasne światło.',
+    naslonecznienie: 'rozproszone / słoneczne',
+    wilgotnosc: 'umiarkowana',
+    podlewanie: 'co 7 dni, gdy wierzch ziemi suchy',
+  },
+  {
+    id: 'db-anthurium',
+    nazwa: 'Anthurium andraeanum',
+    nazwaŁacińska: 'Anthurium andraeanum',
+    czestotliwoscDni: 7,
+    opis: 'Kwitnie czerwonymi podsadzkami, lubi wilgoć i ciepło.',
+    naslonecznienie: 'rozproszone',
+    wilgotnosc: 'wysoka',
+    podlewanie: 'co 7 dni, ziemia stale lekko wilgotna',
+  },
+  {
+    id: 'db-bluszcz',
+    nazwa: 'Bluszcz pospolity',
+    nazwaŁacińska: 'Hedera helix',
+    czestotliwoscDni: 7,
+    opis: 'Pnącze z gęstym listowiem, znosi cień i chłodne pomieszczenia.',
+    naslonecznienie: 'cieniste / półcieniste',
+    wilgotnosc: 'umiarkowana',
+    podlewanie: 'co 7 dni, gdy wierzch ziemi suchy',
+  },
+];
+
+export function znajdźRoślinęPoId(id) {
+  return roślinyDoniczkowe.find(r => r.id === id) || null;
+}
+
+export function wyszukajRośliny(zapytanie) {
+  const q = zapytanie.toLowerCase().trim();
+  if (!q) return [];
+  return roślinyDoniczkowe.filter(
+    r =>
+      r.nazwa.toLowerCase().includes(q) ||
+      r.nazwaŁacińska.toLowerCase().includes(q)
+  );
+}
