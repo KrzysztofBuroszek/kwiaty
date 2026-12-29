@@ -63,30 +63,55 @@
 
     <!-- Ekran szczegółów rośliny -->
     <section id="ekran-szczegoly" class="card hidden">
-      <h2 id="szczegoly-nazwa"></h2>
-      <img id="szczegoly-zdjecie" src="" alt="">
-      <p id="szczegoly-czestotliwosc"></p>
-      <p id="szczegoly-status"></p>
-      <div id="szczegoly-opis"></div>
-      <div id="szczegoly-pielęgnacja" class="pielęgnacja hidden">
-        <h3>Pielęgnacja</h3>
-        <p><strong>Podlewanie:</strong> <span id="szczegoly-podlewanie"></span></p>
-        <p><strong>Nasłonecznienie:</strong> <span id="szczegoly-naslonecznienie"></span></p>
-        <p><strong>Wilgotność:</strong> <span id="szczegoly-wilgotnosc"></span></p>
-      </div>
-      <button id="btn-podlaj" class="btn-success">Podlałem 💧</button>
+      <div class="karta-rosliny">
+        <div class="karta-naglowek">
+          <img id="szczegoly-zdjecie" src="" alt="" class="karta-zdjecie">
+          <div class="karta-dane">
+            <h2 id="szczegoly-nazwa"></h2>
+            <p id="szczegoly-czestotliwosc" class="karta-czestotliwosc"></p>
+            <p id="szczegoly-status" class="karta-status"></p>
+          </div>
+        </div>
 
-      <!-- Pola edycji (ukryte domyślnie) -->
-      <div id="edytor-szczegolow" class="hidden">
-        <input type="text" id="input-edytuj-nazwa" placeholder="Nazwa rośliny">
-        <input type="number" id="input-edytuj-czestotliwosc" placeholder="Co ile dni podlewać" min="1">
-        <button id="btn-zapisz-edytowanie" class="btn-success">Zapisz zmiany</button>
-        <button id="btn-anuluj-edytowanie" class="btn-outline">Anuluj</button>
-      </div>
+        <div class="karta-teraz">
+          <div class="karta-pole">
+            <span class="karta-etykieta">Dodana</span>
+            <span id="szczegoly-data-dodania" class="karta-wartosc"></span>
+          </div>
+          <div class="karta-pole">
+            <span class="karta-etykieta">Ostatnie podlewanie</span>
+            <span id="szczegoly-data-podlania" class="karta-wartosc"></span>
+          </div>
+          <div class="karta-pole">
+            <span class="karta-etykieta">Następne podlewanie</span>
+            <span id="szczegoly-nastepne-podlewanie" class="karta-wartosc"></span>
+          </div>
+        </div>
 
-      <button id="btn-edytuj" class="btn-outline">Edytuj</button>
-      <button id="btn-wstecz" class="btn-outline">Wstecz</button>
-      <button id="btn-usun" class="btn-outline btn-danger">Usuń roślinę</button>
+        <div id="szczegoly-opis"></div>
+
+        <div id="szczegoly-pielęgnacja" class="pielęgnacja hidden">
+          <h3>Pielęgnacja</h3>
+          <p><strong>Podlewanie:</strong> <span id="szczegoly-podlewanie"></span></p>
+          <p><strong>Nasłonecznienie:</strong> <span id="szczegoly-naslonecznienie"></span></p>
+          <p><strong>Wilgotność:</strong> <span id="szczegoly-wilgotnosc"></span></p>
+        </div>
+
+        <div class="karta-przyciski">
+          <button id="btn-podlaj" class="btn-success">Podlałem 💧</button>
+          <button id="btn-edytuj" class="btn-outline">Edytuj</button>
+          <button id="btn-wstecz" class="btn-outline">Wstecz</button>
+          <button id="btn-usun" class="btn-outline btn-danger">Usuń roślinę</button>
+        </div>
+
+        <!-- Pola edycji (ukryte domyślnie) -->
+        <div id="edytor-szczegolow" class="hidden">
+          <input type="text" id="input-edytuj-nazwa" placeholder="Nazwa rośliny">
+          <input type="number" id="input-edytuj-czestotliwosc" placeholder="Co ile dni podlewać" min="1">
+          <button id="btn-zapisz-edytowanie" class="btn-success">Zapisz zmiany</button>
+          <button id="btn-anuluj-edytowanie" class="btn-outline">Anuluj</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -94,7 +119,7 @@
   <script type="module" src="js/app.js"></script>
 
   <footer class="stopka">
-    <p>Kwiaty v1.1.0 &mdash; Twoje rośliny i przypomnienia o podlewaniu</p>
+    <p>Kwiaty v1.2.0 &mdash; Twoje rośliny i przypomnienia o podlewaniu</p>
   </footer>
 </body>
 </html>

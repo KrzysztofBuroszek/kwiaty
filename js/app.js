@@ -26,6 +26,9 @@ export const app = (() => {
     szczegolyPodlewanie: document.getElementById('szczegoly-podlewanie'),
     szczegolyNasłonecznienie: document.getElementById('szczegoly-naslonecznienie'),
     szczegolyWilgotność: document.getElementById('szczegoly-wilgotnosc'),
+    szczegolyDataDodania: document.getElementById('szczegoly-data-dodania'),
+    szczegolyDataPodlania: document.getElementById('szczegoly-data-podlania'),
+    szczegolyNastępnePodlewanie: document.getElementById('szczegoly-nastepne-podlewanie'),
     // Status usług
     statusLampka: document.getElementById('status-lampka'),
     statusLista: document.getElementById('status-lista'),
@@ -197,6 +200,30 @@ export const app = (() => {
       ? '⚠️ Czas podlać roślinę.'
       : '✅ Roślina nie wymaga podlewania.';
     el.szczegolyStatus.className = trzeba ? 'status-trzeba' : 'status-ok';
+
+    // Daty
+    el.szczegolyDataDodania.textContent = roslina.dataDodania
+      ? ui.formatujDate(roslina.dataDodania)
+      : '—';
+
+    el.szczegolyDataPodlania.textContent = roslina.ostatniePodlanie
+      ? ui.formatujDate(roslina.ostatniePodlanie)
+      : 'Nigdy nie podlane';
+
+    // Oblicz następne podlewanie
+    let nastepne = '—';
+    if (roslina.ostatniePodlanie && roslina.czestotliwoscDni) {
+      const ostatnie = new Date(roslina.ostatniePodlanie);
+      const nastepneData = new Date(ostatnie);
+      nastepneData.setDate(ostatnie.getDate() + roslina.czestotliwoscDni);
+      nastepne = ui.formatujDate(nastepneData.toISOString());
+    } else if (roslina.dataDodania && roslina.czestotliwoscDni && !roslina.ostatniePodlanie) {
+      const dodana = new Date(roslina.dataDodania);
+      const nastepneData = new Date(dodana);
+      nastepneData.setDate(dodana.getDate() + roslina.czestotliwoscDni);
+      nastepne = ui.formatujDate(nastepneData.toISOString());
+    }
+    el.szczegolyNastępnePodlewanie.textContent = nastepne;
 
     pobierzOpisZOgrodio(roslina.nazwa);
   }
