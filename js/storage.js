@@ -40,5 +40,14 @@ export const storage = {
     roslina.ostatniePodlanie = new Date().toISOString();
     this.save(rosliny);
     return rosliny;
+  },
+
+  edytuj(id, aktualizacje) {
+    const rosliny = this.load();
+    const roslina = rosliny.find(r => r.id === id);
+    if (!roslina) return null;
+    Object.assign(roslina, aktualizacje);
+    this.save(rosliny);
+    return roslina;
   }
 };

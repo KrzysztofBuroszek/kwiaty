@@ -15,10 +15,10 @@ test('czyTrzebaPodlać zwraca true gdy minęło więcej dni niż częstotliwoś�
   expect(ui.czyTrzebaPodlać({ ostatniePodlanie: dawno, czestotliwoscDni: 7 })).toBe(true);
 });
 
-test('formatujDate zwraca "nigdy" dla pustej daty', () => {
-  expect(ui.formatujDate(null)).toBe('nigdy');
+test('formatujDate returns "never" for empty date', () => {
+  expect(ui.formatujDate(null)).toBe('never');
 });
 
-test('formatujDate formatuje datę po polsku', () => {
-  expect(ui.formatujDate('2026-01-15T10:00:00.000Z')).toContain('sty');
+test('formatujDate formats date in English', () => {
+  expect(ui.formatujDate('2026-01-15T10:00:00.000Z')).toContain('Jan');
 });

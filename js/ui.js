@@ -3,9 +3,9 @@ export const ui = {
   ukryj(id) { document.getElementById(id).classList.add('hidden'); },
 
   formatujDate(iso) {
-    if (!iso) return 'nigdy';
+    if (!iso) return 'never';
     const d = new Date(iso);
-    return d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
   },
 
   czyTrzebaPodlać(roslina) {
@@ -33,17 +33,7 @@ export const ui = {
       const trzeba = this.czyTrzebaPodlać(roslina);
       const li = document.createElement('li');
       li.dataset.id = roslina.id;
-      li.innerHTML = `
-        <div class="roślina-info">
-          <h3>${escapeHtml(roslina.nazwa)}</h3>
-          <p>Ostatnie podlanie: ${this.formatujDate(roslina.ostatniePodlanie)}</p>
-        </div>
-        <span class="${trzeba ? 'status-trzeba' : 'status-ok'}">
-          ${trzeba ? '⚠️ Podlej' : '✅ OK'}
-        </span>
-        <img class="miniaturka" src="${roslina.zdjęcie || ''}" alt="${escapeHtml(roslina.nazwa)}" title="Otwórz szczegóły" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <span class="brak-zdjecia" style="display:none; align-items:center; justify-content:center; width:60px; height:60px; border-radius:12px; border:2px solid var(--border); background:var(--bg); font-size:1.5rem;">🌱</span>
-      `;
+      li.innerHTML = `\n        <div class="roślina-info">\n          <h3>${escapeHtml(roslina.nazwa)}</h3>\n          <p>Last watering: ${this.formatujDate(roslina.ostatniePodlanie)}</p>\n        </div>\n        <span class="${trzeba ? 'status-trzeba' : 'status-ok'}">\n          ${trzeba ? '⚠️ Water' : '✅ OK'}\n        </span>\n        <img class="miniaturka" src="${roslina.zdjęcie || ''}" alt="${escapeHtml(roslina.nazwa)}" title="Open details" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">\n        <span class="brak-zdjecia" style="display:none; align-items:center; justify-content:center; width:60px; height:60px; border-radius:12px; border:2px solid var(--border); background:var(--bg); font-size:1.5rem;">🌱</span>\n      `;
       li.addEventListener('click', () => app.otwórzSzczegóły(roslina.id));
       lista.appendChild(li);
     });

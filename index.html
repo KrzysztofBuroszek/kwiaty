@@ -1,70 +1,70 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Kwiaty — opieka nad roślinami</title>
-  <link rel="stylesheet" href="css/style.css?v=2.2.0">
+  <title>Plants — plant care</title>
+  <link rel="stylesheet" href="css/style.css?v=0.1">
 </head>
 <body>
   <header>
-    <h1>🌱 Kwiaty</h1>
-    <p class="subtitle">Twoja roślinna pamięć podlewania</p>
+    <h1>🌿 Plants</h1>
+    <p class="subtitle">Your plant watering tracker</p>
     <div class="status-naglowek">
-      <div class="lampka" id="status-lampka" title="Status usług">🟢</div>
+      <div class="lampka" id="status-lampka" title="Service status">🟢</div>
       <div id="status-lista" class="status-lista hidden">
-        <h3>Status usług</h3>
+        <h3>Service status</h3>
         <ul id="status-elementy"></ul>
-        <button id="btn-zamknij-status" class="btn-outline">Zamknij</button>
+        <button id="btn-zamknij-status" class="btn-outline">Close</button>
       </div>
     </div>
   </header>
 
   <main>
     <section id="pusta-lista" class="card hidden">
-      <p>Brak roślin. Dodaj pierwszą, robąc zdjęcie kwiatka.</p>
-      <button id="btn-dodaj-pusta" class="btn-primary">+ Dodaj roślinę</button>
+      <p>No plants. Add your first by taking a photo of a plant.</p>
+      <button id="btn-dodaj-pusta" class="btn-primary">+ Add plant</button>
     </section>
 
     <section id="lista-roslin" class="hidden">
       <button id="btn-dodaj-lista" class="btn-fab">+</button>
-      <h2>Twoje rośliny</h2>
+      <h2>Your plants</h2>
       <ul id="lista" class="lista-roślin"></ul>
     </section>
 
-    <!-- Ekran dodawania rośliny -->
+    <!-- Add plant screen -->
     <section id="ekran-dodawania" class="card hidden">
-      <h2>Dodaj roślinę</h2>
+      <h2>Add plant</h2>
 
-      <!-- Zdjęcie + rozpoznawanie przez API -->
+      <!-- Photo + API recognition -->
       <label class="upload-label">
         <input type="file" id="input-zdjecie" accept="image/*" hidden>
         <div class="placeholder" id="podglad-zdjecia">
-          <span>📷 Wybierz zdjęcie kwiatka</span>
+          <span>📷 Choose a plant photo</span>
         </div>
       </label>
-      <button id="btn-rozpoznaj" class="btn-primary hidden">Rozpoznaj roślinę</button>
+      <button id="btn-rozpoznaj" class="btn-primary hidden">Identify plant</button>
       <div id="wynik-rozpoznawania" class="wynik hidden">
         <h3 id="nazwa-rośliny"></h3>
         <p id="czestotliwosc"></p>
-        <button id="btn-zapisz" class="btn-success">Zapisz roślinę</button>
+        <button id="btn-zapisz" class="btn-success">Save plant</button>
       </div>
 
-      <!-- Ręczne dodawanie -->
+      <!-- Manual add -->
       <div class="dodawanie-reczne">
-        <h3>lub dodaj ręcznie</h3>
-        <input type="text" id="input-nazwa" placeholder="Nazwa rośliny (np. Monstera)">
-        <input type="number" id="input-czestotliwosc" placeholder="Co ile dni podlewać" min="1" value="7">
-        <button id="btn-dodaj-recznie" class="btn-primary">Dodaj roślinę ręcznie</button>
+        <h3>or add manually</h3>
+        <input type="text" id="input-nazwa" placeholder="Plant name (e.g. Monstera)">
+        <input type="number" id="input-czestotliwosc" placeholder="Water every X days" min="1" value="7">
+        <button id="btn-dodaj-recznie" class="btn-primary">Add plant manually</button>
       </div>
 
-      <button id="btn-anuluj" class="btn-outline">Anuluj</button>
+      <button id="btn-anuluj" class="btn-outline">Cancel</button>
     </section>
 
-    <!-- Ekran szczegółów rośliny -->
+    <!-- Plant details screen -->
     <section id="ekran-szczegoly" class="card hidden">
       <div class="karta-rosliny">
         <div class="karta-naglowek">
@@ -78,60 +78,60 @@
 
         <div class="karta-teraz">
           <div class="karta-pole">
-            <span class="karta-etykieta">Dodana</span>
+            <span class="karta-etykieta">Added</span>
             <span id="szczegoly-data-dodania" class="karta-wartosc"></span>
           </div>
           <div class="karta-pole">
-            <span class="karta-etykieta">Ostatnie podlewanie</span>
+            <span class="karta-etykieta">Last watering</span>
             <span id="szczegoly-data-podlania" class="karta-wartosc"></span>
           </div>
           <div class="karta-pole">
-            <span class="karta-etykieta">Następne podlewanie</span>
+            <span class="karta-etykieta">Next watering</span>
             <span id="szczegoly-nastepne-podlewanie" class="karta-wartosc"></span>
           </div>
         </div>
 
         <div class="opis-rozwiniety">
-          <button id="btn-toggle-opis" class="btn-outline">Pokaż opis</button>
+          <button id="btn-toggle-opis" class="btn-outline">Show description</button>
           <div id="szczegoly-opis" class="opis-zawartosc hidden"></div>
         </div>
 
         <div id="szczegoly-pielęgnacja" class="pielęgnacja hidden">
-          <h3>Pielęgnacja</h3>
-          <p><strong>Podlewanie:</strong> <span id="szczegoly-podlewanie"></span></p>
-          <p><strong>Nasłonecznienie:</strong> <span id="szczegoly-naslonecznienie"></span></p>
-          <p><strong>Wilgotność:</strong> <span id="szczegoly-wilgotnosc"></span></p>
+          <h3>Care</h3>
+          <p><strong>Watering:</strong> <span id="szczegoly-podlewanie"></span></p>
+          <p><strong>Sunlight:</strong> <span id="szczegoly-naslonecznienie"></span></p>
+          <p><strong>Humidity:</strong> <span id="szczegoly-wilgotnosc"></span></p>
         </div>
 
         <div class="karta-przyciski">
-          <button id="btn-podlaj" class="btn-success">Podlałem 💧</button>
-          <button id="btn-edytuj" class="btn-outline">Edytuj</button>
-          <button id="btn-wstecz" class="btn-outline">Wstecz</button>
-          <button id="btn-usun" class="btn-outline btn-danger">Usuń roślinę</button>
+          <button id="btn-podlaj" class="btn-success">Watered 💧</button>
+          <button id="btn-edytuj" class="btn-outline">Edit</button>
+          <button id="btn-wstecz" class="btn-outline">Back</button>
+          <button id="btn-usun" class="btn-outline btn-danger">Delete plant</button>
         </div>
 
-        <!-- Pola edycji (ukryte domyślnie) -->
+        <!-- Edit fields (hidden by default) -->
         <div id="edytor-szczegolow" class="hidden">
-          <input type="text" id="input-edytuj-nazwa" placeholder="Nazwa rośliny">
-          <input type="number" id="input-edytuj-czestotliwosc" placeholder="Co ile dni podlewać" min="1">
+          <input type="text" id="input-edytuj-nazwa" placeholder="Plant name">
+          <input type="number" id="input-edytuj-czestotliwosc" placeholder="Water every X days" min="1">
           <label class="upload-label">
             <input type="file" id="input-edytuj-zdjecie" accept="image/*" hidden>
             <div class="placeholder" id="podglad-edytuj-zdjecie">
-              <span>📷 Zmień zdjęcie</span>
+              <span>📷 Change photo</span>
             </div>
           </label>
-          <button id="btn-zapisz-edytowanie" class="btn-success">Zapisz zmiany</button>
-          <button id="btn-anuluj-edytowanie" class="btn-outline">Anuluj</button>
+          <button id="btn-zapisz-edytowanie" class="btn-success">Save changes</button>
+          <button id="btn-anuluj-edytowanie" class="btn-outline">Cancel</button>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="js/config.local.js?v=2.4.0"></script>
-  <script type="module" src="js/app.js?v=2.4.0"></script>
+  <script src="js/config.local.js?v=0.1"></script>
+  <script type="module" src="js/app.js?v=0.1"></script>
 
   <footer class="stopka">
-    <p>Kwiaty v2.4.0 &mdash; Twoje rośliny i przypomnienia o podlewaniu</p>
+    <p>Plants v0.1 — Your plants and watering reminders</p>
   </footer>
 </body>
 </html>
