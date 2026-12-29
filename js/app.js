@@ -495,4 +495,7 @@ Tekst: ${tekst}`;
   return { inicjalizuj, otwórzSzczegóły };
 })();
 
+// Udostępnij app globalnie, żeby ui.js mógł wywołać app.otwórzSzczegóły()
+window.app = app;
+
 document.addEventListener('DOMContentLoaded', () => app.inicjalizuj());
