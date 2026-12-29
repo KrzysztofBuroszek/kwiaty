@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwiaty — opieka nad roślinami</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🌱 Kwiaty</h1>
+    <p class="subtitle">Twoja roślinna pamięć podlewania</p>
+  </header>
+
+  <main>
+    <section id="pusta-lista" class="card hidden">
+      <p>Brak roślin. Dodaj pierwszą, robąc zdjęcie kwiatka.</p>
+      <button id="btn-dodaj-pusta" class="btn-primary">+ Dodaj roślinę</button>
+    </section>
+
+    <section id="lista-roslin" class="hidden">
+      <button id="btn-dodaj-lista" class="btn-fab">+</button>
+      <h2>Twoje rośliny</h2>
+      <ul id="lista" class="lista-roślin"></ul>
+    </section>
+
+    <!-- Ekran dodawania rośliny -->
+    <section id="ekran-dodawania" class="card hidden">
+      <h2>Dodaj roślinę</h2>
+      <label class="upload-label">
+        <input type="file" id="input-zdjecie" accept="image/*" hidden>
+        <div class="placeholder" id="podglad-zdjecia">
+          <span>📷 Wybierz zdjęcie kwiatka</span>
+        </div>
+      </label>
+      <button id="btn-rozpoznaj" class="btn-primary hidden">Rozpoznaj roślinę</button>
+      <div id="wynik-rozpoznawania" class="wynik hidden">
+        <h3 id="nazwa-rośliny"></h3>
+        <p id="czestotliwosc"></p>
+        <button id="btn-zapisz" class="btn-success">Zapisz roślinę</button>
+      </div>
+      <button id="btn-anuluj" class="btn-outline">Anuluj</button>
+    </section>
+
+    <!-- Ekran szczegółów rośliny -->
+    <section id="ekran-szczegoly" class="card hidden">
+      <h2 id="szczegoly-nazwa"></h2>
+      <img id="szczegoly-zdjecie" src="" alt="">
+      <p id="szczegoly-czestotliwosc"></p>
+      <p id="szczegoly-status"></p>
+      <button id="btn-podlaj" class="btn-success">Podlałem 💧</button>
+      <button id="btn-wstecz" class="btn-outline">Wstecz</button>
+      <button id="btn-usun" class="btn-outline btn-danger">Usuń roślinę</button>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/plant-api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
