@@ -1,0 +1,12 @@
+{
+  "name": "kwiaty",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --localstorage-file ./tests-storage.json"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0",
+    "jsdom": "^25.0.0"
+  }
+}

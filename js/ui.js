@@ -1,4 +1,4 @@
-const ui = {
+export const ui = {
   pokaz(id) { document.getElementById(id).classList.remove('hidden'); },
   ukryj(id) { document.getElementById(id).classList.add('hidden'); },
 
@@ -48,7 +48,7 @@ const ui = {
   }
 };
 
-function escapeHtml(text) {
+export function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;

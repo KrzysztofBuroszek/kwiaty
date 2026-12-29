@@ -1,4 +1,8 @@
-const app = (() => {
+import { storage } from './storage.js';
+import { rozpoznajRoślina } from './plant-api.js';
+import { ui } from './ui.js';
+
+export const app = (() => {
   let aktywneZdjecie = null; // File lub Data URL podglądu
 
   const el = {

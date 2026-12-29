@@ -6,7 +6,7 @@
  * podmień funkcję `rozpoznajRoślina` na prawdziwe wywołanie HTTP.
  */
 
-const PRZYKŁADOWE_ROŚLINY = [
+export const PRZYKŁADOWE_ROŚLINY = [
   { nazwa: 'Monstera deliciosa', czestotliwoscDni: 7 },
   { nazwa: 'Fikus lyrata', czestotliwoscDni: 10 },
   { nazwa: 'Storczyk phalaenopsis', czestotliwoscDni: 14 },
@@ -21,7 +21,7 @@ const PRZYKŁADOWE_ROŚLINY = [
  * Symuluje rozpoznawanie rośliny ze zdjęcia.
  * Zwraca obietnicę z { nazwa, czestotliwoscDni }.
  */
-async function rozpoznajRoślina(file) {
+export async function rozpoznajRoślina(file) {
   // Symulacja sieci — usuń w wersji produkcyjnej.
   await new Promise(r => setTimeout(r, 1200));
 
@@ -36,7 +36,7 @@ async function rozpoznajRoślina(file) {
 /*
  * Szkielet pod prawdziwe API (odkomentuj i uzupełnij kluczem):
  *
- * async function rozpoznajRoślina(file) {
+ * export async function rozpoznajRoślina(file) {
  *   const formData = new FormData();
  *   formData.append('image', file);
  *

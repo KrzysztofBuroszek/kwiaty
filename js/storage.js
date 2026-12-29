@@ -1,6 +1,6 @@
-const STORAGE_KEY = 'kwiaty_rosliny_v1';
+export const STORAGE_KEY = 'kwiaty_rosliny_v1';
 
-const storage = {
+export const storage = {
   load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -23,7 +23,7 @@ const storage = {
     const rosliny = this.load();
     rosliny.push(roslina);
     this.save(rosliny);
-    return rosliny;
+    return roslina;
   },
 
   usun(id) {
