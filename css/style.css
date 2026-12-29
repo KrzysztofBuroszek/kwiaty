@@ -25,6 +25,7 @@ body {
 }
 
 header {
+  position: relative;
   padding: 1.5rem 1rem 1rem;
   text-align: center;
 }
@@ -385,17 +386,19 @@ button:active { transform: scale(0.98); }
 
 /* Status usług - lampka */
 .status-naglowek {
+  position: absolute;
+  top: 14px;
+  right: 16px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
+  gap: 6px;
 }
 
 .lampka {
-  font-size: 1.5rem;
+  font-size: 0.45rem;
   cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
+  padding: 2px;
+  border-radius: 4px;
   transition: transform 0.2s;
 }
 
@@ -405,8 +408,8 @@ button:active { transform: scale(0.98); }
 
 .status-lista {
   position: absolute;
-  top: 60px;
-  right: 16px;
+  top: 30px;
+  right: 0;
   width: 260px;
   background: var(--card);
   border: 1px solid var(--border);
