@@ -51,9 +51,17 @@
         <h3 id="nazwa-rośliny"></h3>
         <p id="czestotliwosc"></p>
         <button id="btn-zapisz" class="btn-success">Zapisz roślinę</button>
-      </div>
+        </div>
 
-      <!-- Ręczne dodawanie -->
+        <!-- Wybór z bazy Ogrodio -->
+        <div class="dodawanie-reczne">
+        <h3>lub wybierz z bazy Ogrodio</h3>
+        <input type="text" id="input-szukaj-ogrodio" placeholder="Szukaj rośliny w bazie Ogrodio...">
+        <div id="wyniki-ogrodio" class="wyniki-ogrodio hidden"></div>
+        <button id="btn-dodaj-z-ogrodio" class="btn-primary hidden">Dodaj z Ogrodio</button>
+        </div>
+
+        <!-- Ręczne dodawanie -->
       <div class="dodawanie-reczne">
         <h3>lub dodaj ręcznie</h3>
         <input type="text" id="input-nazwa" placeholder="Nazwa rośliny (np. Monstera)">

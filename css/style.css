@@ -298,6 +298,57 @@ button:active { transform: scale(0.98); }
   border-radius: 8px;
 }
 
+/* Wybór z bazy Ogrodio na ekranie dodawania */
+.dodawanie-reczne h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  color: var(--muted-foreground);
+}
+
+#input-szukaj-ogrodio {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  box-sizing: border-box;
+}
+
+#wyniki-ogrodio {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.wynik-ogrodio {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.wynik-ogrodio:last-child {
+  border-bottom: none;
+}
+.wynik-ogrodio:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.wynik-ogrodio.wybrany {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+#btn-dodaj-z-ogrodio {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
 .akcje-dodatkowe {
   display: flex;
   gap: 6px;
