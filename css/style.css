@@ -178,3 +178,13 @@ button:active { transform: scale(0.98); }
   main { max-width: 520px; }
   header h1 { font-size: 2rem; }
 }
+
+/* Stopka z wersją aplikacji */
+.stopka {
+  margin-top: 40px;
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
