@@ -3,7 +3,7 @@ import { rozpoznajRoślina } from './plant-api.js';
 import { ui } from './ui.js';
 
 export const app = (() => {
-  let aktywneZdjecie = null; // File or Data URL preview
+  let aktywneZdjecie = null; // File lub Data URL podglądu
 
   const el = {
     inputZdjecie: document.getElementById('input-zdjecie'),
@@ -29,26 +29,26 @@ export const app = (() => {
     szczegolyDataDodania: document.getElementById('szczegoly-data-dodania'),
     szczegolyDataPodlania: document.getElementById('szczegoly-data-podlania'),
     szczegolyNastępnePodlewanie: document.getElementById('szczegoly-nastepne-podlewanie'),
-    // Service status
+    // Status usługi
     statusLampka: document.getElementById('status-lampka'),
     statusLista: document.getElementById('status-lista'),
     statusElementy: document.getElementById('status-elementy'),
     btnZamknijStatus: document.getElementById('btn-zamknij-status'),
-    // Manual add
+    // Ręczne dodawanie
     inputNazwa: document.getElementById('input-nazwa'),
     inputCzestotliwosc: document.getElementById('input-czestotliwosc'),
     btnDodajRecznie: document.getElementById('btn-dodaj-recznie'),
-    // Edit details
+    // Edycja szczegółów
     btnEdytuj: document.getElementById('btn-edytuj'),
     edytorSzczegolow: document.getElementById('edytor-szczegolow'),
     inputEdytujNazwa: document.getElementById('input-edytuj-nazwa'),
     inputEdytujCzestotliwosc: document.getElementById('input-edytuj-czestotliwosc'),
     btnZapiszEdycje: document.getElementById('btn-zapisz-edytowanie'),
     btnAnulujEdycje: document.getElementById('btn-anuluj-edytowanie'),
-    // Expandable description
+    // Rozwijany opis
     btnToggleOpis: document.getElementById('btn-toggle-opis'),
     szczegolyOpisZawartosc: document.getElementById('szczegoly-opis'),
-    // Change photo in edit
+    // Zmiana zdjęcia w edycji
     inputEdytujZdjecie: document.getElementById('input-edytuj-zdjecie'),
     podgladEdytujZdjecie: document.getElementById('podglad-edytuj-zdjecie'),
   };
@@ -77,7 +77,7 @@ export const app = (() => {
     });
     el.btnUsun.addEventListener('click', usunRoślinę);
 
-    // Service status
+    // Status usługi
     el.statusLampka.addEventListener('click', () => {
       el.statusLista.classList.toggle('hidden');
     });
@@ -88,7 +88,7 @@ export const app = (() => {
     document.getElementById('btn-dodaj-pusta').addEventListener('click', otwórzDodawanie);
     document.getElementById('btn-dodaj-lista').addEventListener('click', otwórzDodawanie);
 
-    // Check service status at startup
+    // Sprawdź status usługi przy starcie
     sprawdźStatusUsług();
   }
 
@@ -102,7 +102,7 @@ export const app = (() => {
     ui.ukryj('pusta-lista');
     ui.pokaz('ekran-dodawania');
     el.inputZdjecie.value = '';
-    el.podglad.innerHTML = '<span>📷 Choose a plant photo</span>';
+    el.podglad.innerHTML = '<span>📷 Wybierz zdjęcie rośliny</span>';
     el.btnRozpoznaj.classList.add('hidden');
     ui.ukryj('wynik');
     el.inputNazwa.value = '';
@@ -119,12 +119,12 @@ export const app = (() => {
     const file = e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      alert('Please select an image file.');
+      alert('Wybierz plik obrazu.');
       return;
     }
     aktywneZdjecie = file;
     const url = URL.createObjectURL(file);
-    el.podglad.innerHTML = `<img src="${url}" alt="Preview">`;
+    el.podglad.innerHTML = `<img src="${url}" alt="Podgląd">`;
     el.btnRozpoznaj.classList.remove('hidden');
     ui.ukryj('wynik');
   }
@@ -133,50 +133,50 @@ export const app = (() => {
     const file = e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      alert('Please select an image file.');
+      alert('Wybierz plik obrazu.');
       return;
     }
     aktywneZdjecieEdycja = file;
     const url = URL.createObjectURL(file);
-    el.podgladEdytujZdjecie.innerHTML = `<img src="${url}" alt="Preview" style="max-width:100px; max-height:100px; border-radius:8px;">`;
+    el.podgladEdytujZdjecie.innerHTML = `<img src="${url}" alt="Podgląd" style="max-width:100px; max-height:100px; border-radius:8px;">`;
   }
 
   function toggleOpis() {
     const ukryte = el.szczegolyOpisZawartosc.classList.contains('hidden');
     if (ukryte) {
       el.szczegolyOpisZawartosc.classList.remove('hidden');
-      el.btnToggleOpis.textContent = 'Hide description';
+      el.btnToggleOpis.textContent = 'Ukryj opis';
     } else {
       el.szczegolyOpisZawartosc.classList.add('hidden');
-      el.btnToggleOpis.textContent = 'Show description';
+      el.btnToggleOpis.textContent = 'Pokaż opis';
     }
   }
 
   async function rozpoznaj() {
     if (!aktywneZdjecie) return;
     el.btnRozpoznaj.disabled = true;
-    el.btnRozpoznaj.textContent = 'Identifying...';
+    el.btnRozpoznaj.textContent = 'Rozpoznawanie...';
 
     try {
       const wynik = await rozpoznajRoślina(aktywneZdjecie);
       el.nazwaRośliny.textContent = wynik.nazwa;
-      el.czestotliwosc.textContent = `Water every ${wynik.czestotliwoscDni} days.`;
+      el.czestotliwosc.textContent = `Podlewaj co ${wynik.czestotliwoscDni} dni.`;
       ui.pokaz('wynik');
     } catch (err) {
-      alert('Failed to identify the plant. Please try again.');
+      alert('Nie udało się rozpoznać rośliny. Spróbuj ponownie.');
       console.error(err);
     } finally {
       el.btnRozpoznaj.disabled = false;
-      el.btnRozpoznaj.textContent = 'Identify plant';
+      el.btnRozpoznaj.textContent = 'Rozpoznaj roślinę';
     }
   }
 
   function zapisz() {
     const nazwa = el.nazwaRośliny.textContent.trim();
     const tekstCzęstotliwość = el.czestotliwosc.textContent;
-    const pasuje = tekstCzęstotliwość.match(/every (\d+) days/);
+    const pasuje = tekstCzęstotliwość.match(/co (\d+) dni/);
     if (!nazwa || !pasuje) {
-      alert('Identify the plant first.');
+      alert('Najpierw rozpoznaj roślinę.');
       return;
     }
 
@@ -197,7 +197,7 @@ export const app = (() => {
     const nazwa = el.inputNazwa.value.trim();
     const czestotliwosc = parseInt(el.inputCzestotliwosc.value, 10) || 7;
     if (!nazwa) {
-      alert('Enter plant name.');
+      alert('Wpisz nazwę rośliny.');
       return;
     }
 
@@ -225,24 +225,24 @@ export const app = (() => {
 
     el.szczegolyNazwa.textContent = roslina.nazwa;
     el.szczegolyZdjecie.src = roslina.zdjęcie || '';
-    el.szczegolyCzestotliwosc.textContent = `Water every ${roslina.czestotliwoscDni} days.`;
+    el.szczegolyCzestotliwosc.textContent = `Podlewaj co ${roslina.czestotliwoscDni} dni.`;
 
     const trzeba = ui.czyTrzebaPodlać(roslina);
     el.szczegolyStatus.textContent = trzeba
-      ? '⚠️ Time to water the plant.'
-      : '✅ Plant does not need watering.';
+      ? '⚠️ Czas podlać roślinę.'
+      : '✅ Roślina nie wymaga podlania.';
     el.szczegolyStatus.className = trzeba ? 'status-trzeba' : 'status-ok';
 
-    // Dates
+    // Daty
     el.szczegolyDataDodania.textContent = roslina.dataDodania
       ? ui.formatujDate(roslina.dataDodania)
       : '—';
 
     el.szczegolyDataPodlania.textContent = roslina.ostatniePodlanie
       ? ui.formatujDate(roslina.ostatniePodlanie)
-      : 'Never watered';
+      : 'Nigdy nie podlane';
 
-    // Calculate next watering
+    // Oblicz następne podlewanie
     let nastepne = '—';
     if (roslina.ostatniePodlanie && roslina.czestotliwoscDni) {
       const ostatnie = new Date(roslina.ostatniePodlanie);
@@ -261,7 +261,7 @@ export const app = (() => {
   }
 
   async function pobierzOpisZOgrodio(nazwa) {
-    el.szczegolyOpis.innerHTML = '<em>Loading description...</em>';
+    el.szczegolyOpis.innerHTML = '<em>Ładowanie opisu...</em>';
     let opisTekst = '';
     try {
       const searchResp = await fetch(
@@ -286,12 +286,12 @@ export const app = (() => {
       }
 
       if (opisTekst) {
-        el.szczegolyOpis.innerHTML = `<h3>Description</h3><p>${opisTekst}</p>`;
+        el.szczegolyOpis.innerHTML = `<h3>Opis</h3><p>${opisTekst}</p>`;
       } else {
-        el.szczegolyOpis.innerHTML = '<em>No description in database.</em>';
+        el.szczegolyOpis.innerHTML = '<em>Brak opisu w bazie.</em>';
       }
     } catch (err) {
-      // Ogrodio unavailable — try Wikipedia as description
+      // Ogrodio niedostępne — spróbuj Wikipedia jako opis
       try {
         const wikiResp = await fetch(
           `https://pl.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&origin=*&titles=${encodeURIComponent(nazwa)}`
@@ -307,27 +307,27 @@ export const app = (() => {
             }
           }
           if (wikiOpis) {
-            el.szczegolyOpis.innerHTML = `<h3>Description</h3><p>${wikiOpis}</p>`;
+            el.szczegolyOpis.innerHTML = `<h3>Opis</h3><p>${wikiOpis}</p>`;
             opisTekst = wikiOpis;
           } else {
-            el.szczegolyOpis.innerHTML = '<em>No description in database.</em>';
+            el.szczegolyOpis.innerHTML = '<em>Brak opisu w bazie.</em>';
           }
         } else {
-          el.szczegolyOpis.innerHTML = '<em>Unable to load description from plant database.</em>';
+          el.szczegolyOpis.innerHTML = '<em>Nie udało się wczytać opisu z bazy roślin.</em>';
         }
       } catch (e) {
-        el.szczegolyOpis.innerHTML = '<em>Unable to load description from plant database.</em>';
+        el.szczegolyOpis.innerHTML = '<em>Nie udało się wczytać opisu z bazy roślin.</em>';
       }
     }
 
-    // Fallback: Wikipedia + OpenRouter for care details
+    // Fallback: Wikipedia + OpenRouter dla szczegółów pielęgnacji
     await pobierzDanePielęgnacyjne(nazwa, opisTekst);
   }
 
   async function pobierzDanePielęgnacyjne(nazwa, opisZOgrodio) {
     let tekst = opisZOgrodio.trim();
 
-    // If Ogrodio did not provide description, fetch from Wikipedia
+    // Jeśli Ogrodio nie dostarczyło opisu, pobierz z Wikipedia
     if (!tekst) {
       try {
         const wikiResp = await fetch(
@@ -344,7 +344,7 @@ export const app = (() => {
           }
         }
       } catch (e) {
-        // Wikipedia unavailable — leave empty text
+        // Wikipedia niedostępne — pozostaw pusty tekst
       }
     }
 
@@ -353,7 +353,7 @@ export const app = (() => {
       return;
     }
 
-    // Send text to OpenRouter (text model) to extract care details
+    // Wyślij tekst do OpenRouter (model tekstowy) aby wyodrębnić dane pielęgnacyjne
     try {
       const apiKey = window.__KWIATY_API_KEY;
       if (!apiKey) {
@@ -361,16 +361,16 @@ export const app = (() => {
         return;
       }
 
-      const prompt = `Based on the following Wikipedia text about the plant "${nazwa}", extract care information in English. Answer ONLY in JSON format, without additional text:
+      const prompt = `Na podstawie poniższego tekstu z Wikipedii o roślinie "${nazwa}", wyodrębnij informacje o pielęgnacji po polsku. Odpowiedz TYLKO w formacie JSON, bez dodatkowego tekstu:
 {
-  "watering": "how often to water or description",
-  "sunlight": "sun / partial shade / shade",
-  "humidity": "dry / moderate / high",
-  "description": "brief plant description (1-2 sentences)"
+  "podlewanie": "jak często podlewać lub opis",
+  "naslonecznienie": "słoneczne / półcieniste / cieniste",
+  "wilgotnosc": "suche / umiarkowane / wysokie",
+  "opis": "krótki opis rośliny (1-2 zdania)"
 }
-If any information is missing from the text, write "unknown".
+Jeśli jakiejś informacji nie ma w tekście, wpisz "nieznane".
 
-Text: ${tekst}`;
+Tekst: ${tekst}`;
 
       const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
@@ -389,7 +389,7 @@ Text: ${tekst}`;
       const data = await resp.json();
       const content = data.choices?.[0]?.message?.content || '{}';
 
-      // Extract JSON from response (may be wrapped in markdown code blocks)
+      // Wyodrębnij JSON z odpowiedzi (może być owinięty w bloki markdown)
       const jsonMatch = content.match(/\{[\s\S]*\}/);
       const dane = jsonMatch ? JSON.parse(jsonMatch[0]) : {};
 
@@ -402,18 +402,18 @@ Text: ${tekst}`;
 
   function pokażPielęgnację(dane, nazwa) {
     el.szczegolyPielęgnacja.classList.remove('hidden');
-    el.szczegolyPodlewanie.textContent = dane.watering || 'unknown';
-    el.szczegolyNasłonecznienie.textContent = dane.sunlight || 'unknown';
-    el.szczegolyWilgotność.textContent = dane.humidity || 'unknown';
+    el.szczegolyPodlewanie.textContent = dane.podlewanie || 'nieznane';
+    el.szczegolyNasłonecznienie.textContent = dane.naslonecznienie || 'nieznane';
+    el.szczegolyWilgotność.textContent = dane.wilgotnosc || 'nieznane';
 
-    // Save to localStorage
+    // Zapisz do localStorage
     if (obecnyIdSzczegoly) {
       storage.edytuj(obecnyIdSzczegoly, {
         pielęgnacja: {
-          podlewanie: dane.watering || 'unknown',
-          naslonecznienie: dane.sunlight || 'unknown',
-          wilgotnosc: dane.humidity || 'unknown',
-          opis: dane.description || '',
+          podlewanie: dane.podlewanie || 'nieznane',
+          naslonecznienie: dane.naslonecznienie || 'nieznane',
+          wilgotnosc: dane.wilgotnosc || 'nieznane',
+          opis: dane.opis || '',
         },
       });
     }
@@ -433,22 +433,22 @@ Text: ${tekst}`;
     trybEdycji = !trybEdycji;
 
     if (trybEdycji) {
-      // Enable edit mode
+      // Włącz tryb edycji
       el.inputEdytujNazwa.value = roslina.nazwa;
       el.inputEdytujCzestotliwosc.value = roslina.czestotliwoscDni;
       if (roslina.zdjęcie) {
-        el.podgladEdytujZdjecie.innerHTML = `<img src="${roslina.zdjęcie}" alt="Current photo" style="max-width:100px; max-height:100px; border-radius:8px;">`;
+        el.podgladEdytujZdjecie.innerHTML = `<img src="${roslina.zdjęcie}" alt="Aktualne zdjęcie" style="max-width:100px; max-height:100px; border-radius:8px;">`;
       } else {
-        el.podgladEdytujZdjecie.innerHTML = '<span>📷 Change photo</span>';
+        el.podgladEdytujZdjecie.innerHTML = '<span>📷 Zmień zdjęcie</span>';
       }
       el.edytorSzczegolow.classList.remove('hidden');
-      el.btnEdytuj.textContent = 'Cancel';
+      el.btnEdytuj.textContent = 'Anuluj';
       el.btnPodlej.disabled = true;
       el.btnUsun.disabled = true;
     } else {
-      // Disable edit mode without saving
+      // Wyłącz tryb edycji bez zapisywania
       el.edytorSzczegolow.classList.add('hidden');
-      el.btnEdytuj.textContent = 'Edit';
+      el.btnEdytuj.textContent = 'Edytuj';
       el.btnPodlej.disabled = false;
       el.btnUsun.disabled = false;
     }
@@ -459,7 +459,7 @@ Text: ${tekst}`;
     const nazwa = el.inputEdytujNazwa.value.trim();
     const czestotliwosc = parseInt(el.inputEdytujCzestotliwosc.value, 10);
     if (!nazwa || !czestotliwosc || czestotliwosc < 1) {
-      alert('Enter a valid name and watering frequency.');
+      alert('Wpisz poprawną nazwę i częstotliwość podlewania.');
       return;
     }
 
@@ -469,8 +469,8 @@ Text: ${tekst}`;
     }
     storage.edytuj(obecnyIdSzczegoly, aktualizacja);
     aktywneZdjecieEdycja = null;
-    el.podgladEdytujZdjecie.innerHTML = '<span>📷 Change photo</span>';
-    el.btnEdytuj.textContent = 'Edit';
+    el.podgladEdytujZdjecie.innerHTML = '<span>📷 Zmień zdjęcie</span>';
+    el.btnEdytuj.textContent = 'Edytuj';
     el.btnPodlej.disabled = false;
     el.btnUsun.disabled = false;
     trybEdycji = false;
@@ -479,7 +479,7 @@ Text: ${tekst}`;
 
   function anulujEdycje() {
     el.edytorSzczegolow.classList.add('hidden');
-    el.btnEdytuj.textContent = 'Edit';
+    el.btnEdytuj.textContent = 'Edytuj';
     el.btnPodlej.disabled = false;
     el.btnUsun.disabled = false;
     trybEdycji = false;
@@ -487,13 +487,13 @@ Text: ${tekst}`;
 
   function usunRoślinę() {
     if (!obecnyIdSzczegoly) return;
-    if (!confirm('Delete this plant?')) return;
+    if (!confirm('Usunąć tę roślinę?')) return;
     storage.usun(obecnyIdSzczegoly);
     obecnyIdSzczegoly = null;
     renderuj();
   }
 
-  // ---------- Service status ----------
+  // ---------- Status usług ----------
 
   async function sprawdźStatusUsług() {
     const usługi = [
