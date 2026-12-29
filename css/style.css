@@ -270,3 +270,70 @@ button:active { transform: scale(0.98); }
 .pielęgnacja.hidden {
   display: none;
 }
+
+/* Status usług - lampka */
+.status-naglowek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lampka {
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+
+.lampka:hover {
+  transform: scale(1.1);
+}
+
+.status-lista {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  width: 260px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 50;
+}
+
+.status-lista.hidden {
+  display: none;
+}
+
+.status-lista h3 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.status-lista ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-lista li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  color: var(--foreground);
+  border-bottom: 1px solid var(--border);
+}
+
+.status-lista li:last-child {
+  border-bottom: none;
+}
+
+.status-znak {
+  font-size: 1.1rem;
+}

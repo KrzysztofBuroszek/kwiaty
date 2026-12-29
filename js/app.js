@@ -26,6 +26,11 @@ export const app = (() => {
     szczegolyPodlewanie: document.getElementById('szczegoly-podlewanie'),
     szczegolyNasłonecznienie: document.getElementById('szczegoly-naslonecznienie'),
     szczegolyWilgotność: document.getElementById('szczegoly-wilgotnosc'),
+    // Status usług
+    statusLampka: document.getElementById('status-lampka'),
+    statusLista: document.getElementById('status-lista'),
+    statusElementy: document.getElementById('status-elementy'),
+    btnZamknijStatus: document.getElementById('btn-zamknij-status'),
     // Ręczne dodawanie
     inputNazwa: document.getElementById('input-nazwa'),
     inputCzestotliwosc: document.getElementById('input-czestotliwosc'),
@@ -60,8 +65,19 @@ export const app = (() => {
     });
     el.btnUsun.addEventListener('click', usunRoślinę);
 
+    // Status usług
+    el.statusLampka.addEventListener('click', () => {
+      el.statusLista.classList.toggle('hidden');
+    });
+    el.btnZamknijStatus.addEventListener('click', () => {
+      el.statusLista.classList.add('hidden');
+    });
+
     document.getElementById('btn-dodaj-pusta').addEventListener('click', otwórzDodawanie);
     document.getElementById('btn-dodaj-lista').addEventListener('click', otwórzDodawanie);
+
+    // Sprawdź status usług przy starcie
+    sprawdźStatusUsług();
   }
 
   function renderuj() {
@@ -380,6 +396,73 @@ Tekst: ${tekst}`;
     storage.usun(obecnyIdSzczegoly);
     obecnyIdSzczegoly = null;
     renderuj();
+  }
+
+  // ---------- Status usług ----------
+
+  async function sprawdźStatusUsług() {
+    const usługi = [
+      { nazwa: 'localStorage', ok: await sprawdźLocalStorage() },
+      { nazwa: 'Ogrodio API', ok: await sprawdźOgrodio() },
+      { nazwa: 'Wikipedia API', ok: await sprawdźWikipedia() },
+      { nazwa: 'OpenRouter', ok: await sprawdźOpenRouter() },
+    ];
+
+    const wszystkieOk = usługi.every(u => u.ok);
+    el.statusLampka.textContent = wszystkieOk ? '🟢' : '🔴';
+
+    el.statusElementy.innerHTML = usługi
+      .map(u => `<li><span class="status-znak">${u.ok ? '✅' : '❌'}</span> ${u.nazwa}</li>`)
+      .join('');
+  }
+
+  async function sprawdźLocalStorage() {
+    try {
+      const test = '__kwiaty_test__';
+      localStorage.setItem(test, '1');
+      localStorage.removeItem(test);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function sprawdźOgrodio() {
+    try {
+      const resp = await fetch('https://api.ogrodio.pl/v1/plants/search?q=monstera&locale=pl-PL', {
+        signal: AbortSignal.timeout(5000),
+      });
+      return resp.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function sprawdźWikipedia() {
+    try {
+      const resp = await fetch(
+        'https://pl.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&origin=*&titles=Monstera',
+        { signal: AbortSignal.timeout(5000) }
+      );
+      return resp.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function sprawdźOpenRouter() {
+    const apiKey = window.__KWIATY_API_KEY;
+    if (!apiKey) return false;
+    try {
+      const resp = await fetch('https://openrouter.ai/api/v1/models', {
+        method: 'HEAD',
+        headers: { Authorization: `Bearer ${apiKey}` },
+        signal: AbortSignal.timeout(5000),
+      });
+      return resp.ok;
+    } catch {
+      return false;
+    }
   }
 
   return { inicjalizuj, otwórzSzczegóły };
