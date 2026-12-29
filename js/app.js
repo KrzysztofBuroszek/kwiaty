@@ -22,6 +22,10 @@ export const app = (() => {
     szczegolyCzestotliwosc: document.getElementById('szczegoly-czestotliwosc'),
     szczegolyStatus: document.getElementById('szczegoly-status'),
     szczegolyOpis: document.getElementById('szczegoly-opis'),
+    szczegolyPielęgnacja: document.getElementById('szczegoly-pielęgnacja'),
+    szczegolyPodlewanie: document.getElementById('szczegoly-podlewanie'),
+    szczegolyNasłonecznienie: document.getElementById('szczegoly-naslonecznienie'),
+    szczegolyWilgotność: document.getElementById('szczegoly-wilgotnosc'),
     // Ręczne dodawanie
     inputNazwa: document.getElementById('input-nazwa'),
     inputCzestotliwosc: document.getElementById('input-czestotliwosc'),
@@ -183,45 +187,134 @@ export const app = (() => {
 
   async function pobierzOpisZOgrodio(nazwa) {
     el.szczegolyOpis.innerHTML = '<em>Ładowanie opisu...</em>';
+    let opisTekst = '';
     try {
       const searchResp = await fetch(
         `https://api.ogrodio.pl/v1/plants/search?q=${encodeURIComponent(nazwa)}&locale=pl-PL`
       );
-      if (!searchResp.ok) {
-        el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu z bazy roślin.</em>';
-        return;
-      }
+      if (!searchResp.ok) throw new Error('Ogrodio search failed');
       const searchData = await searchResp.json();
       const roslina = searchData.data?.[0] || searchData[0] || null;
-      if (!roslina || !roslina.slug) {
-        el.szczegolyOpis.innerHTML = '<em>Nie znaleziono opisu tej rośliny w bazie.</em>';
-        return;
-      }
+      if (!roslina || !roslina.slug) throw new Error('Brak rośliny w Ogrodio');
 
       const detailResp = await fetch(
         `https://api.ogrodio.pl/v1/plants/${roslina.slug}?locale=pl-PL`
       );
-      if (!detailResp.ok) {
-        el.szczegolyOpis.innerHTML = '<em>Nie można pobrać pełnej karty rośliny.</em>';
-        return;
-      }
+      if (!detailResp.ok) throw new Error('Ogrodio detail failed');
       const detail = await detailResp.json();
       const karta = detail.data || detail || {};
 
-      let opis = karta.opis || karta.description || karta.summary || '';
-      if (!opis && karta.facts) {
+      opisTekst = karta.opis || karta.description || karta.summary || '';
+      if (!opisTekst && karta.facts) {
         const opisFakt = karta.facts.find(f => f.property && f.property.includes('description'));
-        opis = opisFakt ? opisFakt.value : '';
+        opisTekst = opisFakt ? opisFakt.value : '';
       }
 
-      if (opis) {
-        el.szczegolyOpis.innerHTML = `<h3>Opis</h3><p>${opis}</p>`;
+      if (opisTekst) {
+        el.szczegolyOpis.innerHTML = `<h3>Opis</h3><p>${opisTekst}</p>`;
       } else {
         el.szczegolyOpis.innerHTML = '<em>Brak opisu w bazie.</em>';
       }
     } catch (err) {
-      console.error('Błąd pobierania opisu:', err);
-      el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu (brak połączenia z internetem).</em>';
+      el.szczegolyOpis.innerHTML = '<em>Nie można pobrać opisu z bazy roślin.</em>';
+    }
+
+    // Fallback: Wikipedia + OpenRouter dla szczegółów pielęgnacyjnych
+    await pobierzDanePielęgnacyjne(nazwa, opisTekst);
+  }
+
+  async function pobierzDanePielęgnacyjne(nazwa, opisZOgrodio) {
+    let tekst = opisZOgrodio.trim();
+
+    // Jeśli Ogrodio nie dało opisu, pobierz z Wikipedii
+    if (!tekst) {
+      try {
+        const wikiResp = await fetch(
+          `https://pl.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&origin=*&titles=${encodeURIComponent(nazwa)}`
+        );
+        if (wikiResp.ok) {
+          const wikiData = await wikiResp.json();
+          const pages = wikiData.query?.pages || {};
+          for (const key of Object.keys(pages)) {
+            if (pages[key].extract) {
+              tekst = pages[key].extract;
+              break;
+            }
+          }
+        }
+      } catch (e) {
+        // Wikipedia niedostępne — zostaw pusty tekst
+      }
+    }
+
+    if (!tekst) {
+      el.szczegolyPielęgnacja.classList.add('hidden');
+      return;
+    }
+
+    // Wyślij tekst do OpenRouter (model tekstowy) żeby wyciągnąć dane pielęgnacyjne
+    try {
+      const apiKey = window.__KWIATY_API_KEY;
+      if (!apiKey) {
+        el.szczegolyPielęgnacja.classList.add('hidden');
+        return;
+      }
+
+      const prompt = `Na podstawie poniższego tekstu z Wikipedii o roślinie "${nazwa}", wyciągnij informacje pielęgnacyjne w języku polskim. Odpowiedz TYLKO w formacie JSON, bez dodatkowego tekstu:
+{
+  "podlewanie": "co ile dni podlać lub opis",
+  "naslonecznienie": "słońce / półcień / cień",
+  "wilgotnosc": "sucha / umiarkowana / wysoka",
+  "opis": "krótki opis rośliny (1-2 zdania)"
+}
+Jeśli jakiejś informacji nie ma w tekście, wpisz "nieznane".
+
+Tekst: ${tekst}`;
+
+      const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'nvidia/nemotron-3.5-super-vl:free',
+          messages: [{ role: 'user', content: prompt }],
+          temperature: 0.3,
+        }),
+      });
+
+      if (!resp.ok) throw new Error(`OpenRouter HTTP ${resp.status}`);
+      const data = await resp.json();
+      const content = data.choices?.[0]?.message?.content || '{}';
+
+      // Wyciągnij JSON z odpowiedzi (może być otoczone w markdown code blocks)
+      const jsonMatch = content.match(/\{[\s\S]*\}/);
+      const dane = jsonMatch ? JSON.parse(jsonMatch[0]) : {};
+
+      pokażPielęgnację(dane, nazwa);
+    } catch (err) {
+      console.error('Błąd OpenRouter pielęgnacja:', err);
+      el.szczegolyPielęgnacja.classList.add('hidden');
+    }
+  }
+
+  function pokażPielęgnację(dane, nazwa) {
+    el.szczegolyPielęgnacja.classList.remove('hidden');
+    el.szczegolyPodlewanie.textContent = dane.podlewanie || 'nieznane';
+    el.szczegolyNasłonecznienie.textContent = dane.naslonecznienie || 'nieznane';
+    el.szczegolyWilgotność.textContent = dane.wilgotnosc || 'nieznane';
+
+    // Zapisz do localStorage
+    if (obecnyIdSzczegoly) {
+      storage.edytuj(obecnyIdSzczegoly, {
+        pielęgnacja: {
+          podlewanie: dane.podlewanie || 'nieznane',
+          naslonecznienie: dane.naslonecznienie || 'nieznane',
+          wilgotnosc: dane.wilgotnosc || 'nieznane',
+          opis: dane.opis || '',
+        },
+      });
     }
   }
 
