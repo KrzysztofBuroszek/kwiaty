@@ -347,21 +347,40 @@ button:active { transform: scale(0.98); }
 
 .btn-szczegoly {
   margin-left: auto;
-  padding: 8px 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
   background: var(--accent);
   color: #fff;
   border: 2px solid var(--accent-hover);
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   white-space: nowrap;
   z-index: 10;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(34, 197, 94, 0.3);
+  min-width: 100px;
 }
 
-.btn-szczegoly:hover {
+.btn-szczegoly:hover,
+.btn-szczegoly:active {
   background: var(--accent-hover);
   opacity: 1;
+}
+
+/* Na wąskich ekranach (iPhone) przycisk na pełną szerokość, osobna linia */
+@media (max-width: 480px) {
+  .lista-roślin li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .btn-szczegoly {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* Status usług - lampka */
