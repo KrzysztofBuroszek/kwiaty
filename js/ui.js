@@ -33,7 +33,19 @@ export const ui = {
       const trzeba = this.czyTrzebaPodlać(roslina);
       const li = document.createElement('li');
       li.dataset.id = roslina.id;
-      li.innerHTML = `\n        <div class="roślina-info">\n          <h3>${escapeHtml(roslina.nazwa)}</h3>\n          <p>Ostatnie podlanie: ${this.formatujDate(roslina.ostatniePodlanie)}</p>\n        </div>\n        <span class="${trzeba ? 'status-trzeba' : 'status-ok'}">\n          ${trzeba ? '⚠️ Podlej' : '✅ OK'}\n        </span>\n        <img class="miniaturka" src="${roslina.zdjęcie || ''}" alt="${escapeHtml(roslina.nazwa)}" title="Otwórz szczegóły" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">\n        <span class="brak-zdjecia" style="display:none; align-items:center; justify-content:center; width:60px; height:60px; border-radius:12px; border:2px solid var(--border); background:var(--bg); font-size:1.5rem;">🌱</span>\n      `;
+      li.innerHTML = `
+        <div class="roślina-info">
+          <h3>${escapeHtml(roslina.nazwa)}</h3>
+          <p>Ostatnie podlanie: ${this.formatujDate(roslina.ostatniePodlanie)}</p>
+        </div>
+        <span class="${trzeba ? 'status-trzeba' : 'status-ok'}">
+          ${trzeba ? '⚠️ Podlej' : '✅ OK'}
+        </span>
+        ${roslina.zdjęcie
+          ? `<img class="miniaturka" src="${roslina.zdjęcie}" alt="${escapeHtml(roslina.nazwa)}" title="Otwórz szczegóły">`
+          : `<span class="brak-zdjecia" style="display:flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:12px; border:2px solid var(--border); background:var(--bg); font-size:1.5rem; flex-shrink:0;">🌱</span>`
+        }
+      `;
       li.addEventListener('click', () => app.otwórzSzczegóły(roslina.id));
       lista.appendChild(li);
     });
